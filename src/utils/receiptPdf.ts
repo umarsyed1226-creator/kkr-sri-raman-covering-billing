@@ -293,11 +293,11 @@ export async function generateReceiptPdfFile(
     drawDashed();
 
     if (paperSize === 'a5') {
-      // A5-only boxed 6-column bill-book grid (S.No. | Qty | Particulars | Rate | Rs. | P., min 17 rows + TOTAL)
+      // A5-only boxed 6-column bill-book grid (S.No. | Particulars | Qty | Rate | Rs. | P., min 17 rows + TOTAL)
       const colWidths =
         lang === 'ta'
-          ? [0.11, 0.11, 0.41, 0.13, 0.16, 0.08]
-          : [0.09, 0.11, 0.43, 0.13, 0.16, 0.08];
+          ? [0.11, 0.41, 0.11, 0.13, 0.16, 0.08]
+          : [0.09, 0.43, 0.11, 0.13, 0.16, 0.08];
       const colX: number[] = [marginX];
       for (const ratio of colWidths) {
         colX.push(colX[colX.length - 1] + contentW * ratio);
@@ -313,8 +313,8 @@ export async function generateReceiptPdfFile(
 
       const headers =
         lang === 'ta'
-          ? ['வ.எண்', 'அளவு', 'பொருள்', 'விலை', 'ரூ.', 'பை.']
-          : ['S.NO.', 'QTY', 'PARTICULARS', 'RATE', 'RS.', 'P.'];
+          ? ['வ.எண்', 'பொருள்', 'அளவு', 'விலை', 'ரூ.', 'பை.']
+          : ['S.NO.', 'PARTICULARS', 'QTY', 'RATE', 'RS.', 'P.'];
 
       if (!measureOnly) {
         ctx.font = `900 19px ${FONT_TEXT}`;
@@ -338,7 +338,7 @@ export async function generateReceiptPdfFile(
         if (item) {
           ctx.font = `900 19px ${FONT_TEXT}`;
           const localizedName = localizeItemName(item.name, lang).toUpperCase();
-          itemLines = wrapText(ctx, localizedName, colW[2] - 18);
+          itemLines = wrapText(ctx, localizedName, colW[1] - 18);
           rowH = Math.max(rowHDefault, itemLines.length * 26 + 14);
         }
 
@@ -352,17 +352,18 @@ export async function generateReceiptPdfFile(
           drawDarkText(String(idx + 1), colCenter(0), rowMid, 1.0);
 
           if (item) {
-            drawDarkText(formatQty(item.qty), colCenter(1), rowMid, 1.0);
-
             ctx.font = `900 19px ${FONT_TEXT}`;
             ctx.textAlign = 'left';
             const lineStep = 25;
             const startTextY = rowMid - ((itemLines.length - 1) * lineStep) / 2;
             itemLines.forEach((line, li) => {
-              drawDarkText(line, colX[2] + 10, startTextY + li * lineStep, 1.1);
+              drawDarkText(line, colX[1] + 10, startTextY + li * lineStep, 1.1);
             });
 
             ctx.font = `900 19px ${FONT_MONO}`;
+            ctx.textAlign = 'center';
+            drawDarkText(formatQty(item.qty), colCenter(2), rowMid, 1.0);
+
             ctx.textAlign = 'right';
             drawDarkText(formatCompactRate(item.price), colX[4] - 10, rowMid, 1.0);
 

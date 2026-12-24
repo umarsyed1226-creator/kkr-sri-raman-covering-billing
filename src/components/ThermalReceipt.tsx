@@ -262,15 +262,15 @@ export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({
               >
                 {isTamil ? 'வ.எண்' : 'S.NO.'}
               </th>
-              <th className="w-[11%] border-r-[1.5px] border-solid border-black px-1 py-1.5 text-center font-black whitespace-nowrap">
-                {isTamil ? 'அளவு' : 'QTY'}
-              </th>
               <th
                 className={`${
                   isTamil ? 'w-[41%]' : 'w-[43%]'
                 } border-r-[1.5px] border-solid border-black px-2 py-1.5 text-center font-black`}
               >
                 {isTamil ? 'பொருள்' : 'PARTICULARS'}
+              </th>
+              <th className="w-[11%] border-r-[1.5px] border-solid border-black px-1 py-1.5 text-center font-black whitespace-nowrap">
+                {isTamil ? 'அளவு' : 'QTY'}
               </th>
               <th className="w-[13%] border-r-[1.5px] border-solid border-black px-1 py-1.5 text-center font-black whitespace-nowrap">
                 {isTamil ? 'விலை' : 'RATE'}
@@ -297,11 +297,11 @@ export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({
                   <td className="border-r-[1.5px] border-solid border-black px-1 py-0.5 text-center align-middle font-black tabular-nums">
                     {index + 1}
                   </td>
-                  <td className="border-r-[1.5px] border-solid border-black px-1 py-0.5 text-center align-middle font-black tabular-nums">
-                    {item ? formatQty(item.qty) : ''}
-                  </td>
                   <td className="border-r-[1.5px] border-solid border-black px-2 py-0.5 text-left align-middle break-words font-black uppercase">
                     {item ? localizeItemName(item.name, language) : ''}
+                  </td>
+                  <td className="border-r-[1.5px] border-solid border-black px-1 py-0.5 text-center align-middle font-black tabular-nums">
+                    {item ? formatQty(item.qty) : ''}
                   </td>
                   <td className="border-r-[1.5px] border-solid border-black px-1.5 py-0.5 text-right align-middle font-black tabular-nums">
                     {item ? formatCompactRate(item.price) : ''}

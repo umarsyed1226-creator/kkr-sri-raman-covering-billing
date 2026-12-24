@@ -123,22 +123,22 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
       {/* Top Toolbar: New Bill Ribbon Tab + Bill Size Selector + Search Item */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center gap-3 rounded-r-full rounded-l-xl border border-[#e3b046]/60 bg-gradient-to-b from-[#dc2626] to-[#991b1b] px-5 py-2.5 text-white shadow-[0_6px_14px_rgba(153,27,27,0.28)] sm:px-7">
-            <ShoppingCart className="h-5 w-5 text-[#fff6e0]" />
-            <h1 className="font-display text-lg font-bold tracking-tight sm:text-xl whitespace-nowrap">
+          <div className="inline-flex items-center gap-3 rounded-r-full rounded-l-xl border border-[#b91c1c] bg-gradient-to-b from-[#ff5757] to-[#dc2626] px-5 py-2.5 text-black shadow-[0_6px_14px_rgba(220,38,38,0.28)] sm:px-7">
+            <ShoppingCart className="h-5 w-5 text-black" />
+            <h1 className="font-display text-lg font-bold tracking-tight text-black sm:text-xl whitespace-nowrap">
               New Bill
             </h1>
-            <span aria-hidden="true" className="text-[#f4c95e]/60">
+            <span aria-hidden="true" className="text-black/60">
               ·
             </span>
-            <span className="font-mono text-xs font-semibold text-[#f9dc84] tabular-nums">
+            <span className="font-mono text-xs font-bold text-black tabular-nums">
               {billNumber}
             </span>
           </div>
 
           {/* Bill / Paper Size Selector */}
           <div className="relative inline-flex items-center">
-            <Printer className="pointer-events-none absolute left-3 h-4 w-4 text-[#b91c1c]" />
+            <Printer className="pointer-events-none absolute left-3 h-4 w-4 text-black" />
             <label htmlFor="bill-paper-size" className="sr-only">
               Bill paper size
             </label>
@@ -154,42 +154,42 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute right-2.5 h-4 w-4 text-[#b91c1c]" />
+            <ChevronDown className="pointer-events-none absolute right-2.5 h-4 w-4 text-black" />
           </div>
         </div>
 
         {/* Search Item Input */}
         <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#b91c1c]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-black" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search Item..."
             aria-label="Search item in current bill"
-            className="h-10 w-full rounded-lg border border-red-300 bg-white pl-10 pr-3 text-sm text-black placeholder:text-red-900/50 shadow-xs focus:border-[#dc2626] focus:outline-none focus:ring-2 focus:ring-[#dc2626]/20"
+            className="h-10 w-full rounded-lg border border-black bg-white pl-10 pr-3 text-sm font-medium text-black placeholder:text-black/60 shadow-xs focus:border-[#dc2626] focus:outline-none focus:ring-2 focus:ring-[#dc2626]/20"
           />
         </div>
       </div>
 
       {/* Main 2-Column Workspace: Left Table + Right Bill Summary */}
       <div className="grid flex-1 grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_280px] xl:grid-cols-[minmax(0,1fr)_310px]">
-        {/* Left Maroon-Header Item Table Card */}
+        {/* Left Red-Header Item Table Card */}
         <div className="flex min-h-[290px] flex-col overflow-visible rounded-xl border border-[#dfcba8] bg-white shadow-xs">
-          {/* Table Header (Desktop/Tablet) */}
-          <div className="hidden grid-cols-[54px_minmax(0,1fr)_128px_138px_124px_64px] items-center overflow-hidden rounded-t-[11px] bg-gradient-to-b from-[#dc2626] to-[#991b1b] text-sm font-bold text-white sm:grid">
-            <div className="border-r border-red-400/50 px-2 py-3 text-center">S.No</div>
-            <div className="border-r border-red-400/50 px-4 py-3 text-center">Item Name</div>
-            <div className="border-r border-red-400/50 px-3 py-3 text-center">Price (₹)</div>
-            <div className="border-r border-red-400/50 px-2 py-3 text-center">Qty</div>
-            <div className="border-r border-red-400/50 px-3 py-3 text-center">Total (₹)</div>
+          {/* Table Header (Desktop/Tablet) — S.No | Item Name | Qty | Price (₹) | Total (₹) | Action */}
+          <div className="hidden grid-cols-[54px_minmax(0,1fr)_138px_128px_124px_64px] items-center overflow-hidden rounded-t-[11px] bg-gradient-to-b from-[#ff5757] to-[#dc2626] text-sm font-bold text-black sm:grid">
+            <div className="px-2 py-3 text-center">S.No</div>
+            <div className="px-4 py-3 text-center">Item Name</div>
+            <div className="px-2 py-3 text-center">Qty</div>
+            <div className="px-3 py-3 text-center">Price (₹)</div>
+            <div className="px-3 py-3 text-center">Total (₹)</div>
             <div className="px-2 py-3 text-center">Action</div>
           </div>
 
           {/* Dynamic Item Rows */}
           <div className="flex-1 divide-y divide-[#efe2cd]">
             {visibleRows.length === 0 ? (
-              <div className="flex min-h-[140px] items-center justify-center px-6 py-10 text-center text-sm text-[#7b584b]">
+              <div className="flex min-h-[140px] items-center justify-center px-6 py-10 text-center text-sm font-medium text-black">
                 No items match &ldquo;{searchTerm}&rdquo;.
               </div>
             ) : (
@@ -202,23 +202,23 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                 return (
                   <div
                     key={row.id}
-                    className="grid grid-cols-1 gap-3 px-4 py-3.5 sm:grid-cols-[54px_minmax(0,1fr)_128px_138px_124px_64px] sm:items-center sm:gap-0 sm:p-0"
+                    className="grid grid-cols-1 gap-3 px-4 py-3.5 sm:grid-cols-[54px_minmax(0,1fr)_138px_128px_124px_64px] sm:items-center sm:gap-0 sm:p-0"
                   >
                     {/* # Index */}
-                    <div className="flex items-center justify-between sm:h-full sm:justify-center sm:border-r sm:border-[#efe2cd] sm:px-2 sm:py-3">
-                      <span className="font-mono text-sm font-bold text-[#3d1215] tabular-nums">
+                    <div className="flex items-center justify-between sm:h-full sm:justify-center sm:px-2 sm:py-3">
+                      <span className="font-mono text-sm font-bold text-black tabular-nums">
                         {realIdx + 1}
                       </span>
-                      <span className="font-mono text-sm font-bold text-[#5e070f] tabular-nums sm:hidden">
+                      <span className="font-mono text-sm font-bold text-black tabular-nums sm:hidden">
                         {formatINR(rowTotal)}
                       </span>
                     </div>
 
                     {/* Item Name Input with Optional Jewellery Preset Dropdown */}
-                    <div className="relative sm:border-r sm:border-[#efe2cd] sm:px-3 sm:py-2.5">
+                    <div className="relative sm:px-3 sm:py-2.5">
                       <label
                         htmlFor={`row-name-${row.id}`}
-                        className="mb-1 block text-xs font-semibold text-[#6e463a] sm:sr-only"
+                        className="mb-1 block text-xs font-bold text-black sm:sr-only"
                       >
                         Item Name
                       </label>
@@ -239,12 +239,12 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                                 onGenerateBillOk();
                                 return;
                               }
-                              priceRefs.current[row.id]?.focus();
-                              priceRefs.current[row.id]?.select();
+                              qtyRefs.current[row.id]?.focus();
+                              qtyRefs.current[row.id]?.select();
                             }
                           }}
                           placeholder="Select Item or Type..."
-                          className="h-10 w-full rounded-lg border border-[#d6c2a8] bg-[#fffdfa] pl-3 pr-9 text-sm font-medium text-[#2f0d10] placeholder:text-[#866e60] focus:border-[#740812] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#740812]/15"
+                          className="h-10 w-full rounded-lg border-2 border-black bg-white pl-3 pr-9 text-sm font-semibold text-black placeholder:text-black/55 focus:border-[#dc2626] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#dc2626]/20"
                         />
                         <button
                           type="button"
@@ -254,7 +254,7 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                             setOpenDropdownRowId(isDropdownOpen ? null : row.id);
                           }}
                           aria-label="Choose jewellery item preset"
-                          className="absolute right-1 inline-flex h-8 w-8 items-center justify-center rounded-md text-[#6e0a15] transition-colors hover:bg-[#f7ead2]"
+                          className="absolute right-1 inline-flex h-8 w-8 items-center justify-center rounded-md text-black transition-colors hover:bg-red-50"
                         >
                           <ChevronDown
                             className={`h-4 w-4 transition-transform ${
@@ -267,7 +267,7 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                       {isDropdownOpen && (
                         <div
                           onClick={(e) => e.stopPropagation()}
-                          className="absolute left-0 right-0 top-full z-40 mt-1 max-h-56 overflow-y-auto rounded-lg border border-[#d8ab4a] bg-white py-1 shadow-xl sm:left-3 sm:right-3"
+                          className="absolute left-0 right-0 top-full z-40 mt-1 max-h-56 overflow-y-auto rounded-lg border border-black bg-white py-1 shadow-xl sm:left-3 sm:right-3"
                         >
                           {JEWELLERY_ITEM_PRESETS.map((preset) => (
                             <button
@@ -276,10 +276,10 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                               onClick={() => {
                                 onUpdateRow(row.id, 'name', preset);
                                 setOpenDropdownRowId(null);
-                                priceRefs.current[row.id]?.focus();
-                                priceRefs.current[row.id]?.select();
+                                qtyRefs.current[row.id]?.focus();
+                                qtyRefs.current[row.id]?.select();
                               }}
-                              className="block w-full px-3.5 py-2 text-left text-xs font-medium text-[#3b1215] transition-colors hover:bg-[#fbf1db] hover:text-[#6e0813]"
+                              className="block w-full px-3.5 py-2 text-left text-xs font-semibold text-black transition-colors hover:bg-red-50"
                             >
                               {preset}
                             </button>
@@ -288,45 +288,13 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                       )}
                     </div>
 
-                    {/* Price + Qty */}
+                    {/* Qty + Price */}
                     <div className="grid grid-cols-2 gap-3 sm:contents">
-                      {/* Price (₹) */}
-                      <div className="sm:border-r sm:border-[#efe2cd] sm:px-2.5 sm:py-2.5">
-                        <label
-                          htmlFor={`row-price-${row.id}`}
-                          className="mb-1 block text-xs font-semibold text-[#6e463a] sm:sr-only"
-                        >
-                          Price (₹)
-                        </label>
-                        <input
-                          ref={(el) => {
-                            priceRefs.current[row.id] = el;
-                          }}
-                          id={`row-price-${row.id}`}
-                          type="number"
-                          inputMode="decimal"
-                          min="0"
-                          step="any"
-                          value={row.price}
-                          onChange={(e) => onUpdateRow(row.id, 'price', e.target.value)}
-                          onKeyDown={(e) => {
-                            blockInvalidNumberKeys(e);
-                            if (e.key === 'Enter') {
-                              e.preventDefault();
-                              qtyRefs.current[row.id]?.focus();
-                              qtyRefs.current[row.id]?.select();
-                            }
-                          }}
-                          placeholder="0.00"
-                          className="h-10 w-full rounded-lg border border-transparent bg-transparent px-2 text-right font-mono text-sm font-semibold text-[#2d0c0f] tabular-nums placeholder:text-[#9c8274] focus:border-[#740812] focus:bg-[#fffdfa] focus:outline-none sm:text-[15px]"
-                        />
-                      </div>
-
-                      {/* Circular Maroon - Qty + Stepper */}
-                      <div className="sm:border-r sm:border-[#efe2cd] sm:px-2 sm:py-2.5">
+                      {/* Circular Red - Qty + Stepper */}
+                      <div className="sm:px-2 sm:py-2.5">
                         <label
                           htmlFor={`row-qty-${row.id}`}
-                          className="mb-1 block text-xs font-semibold text-[#6e463a] sm:sr-only"
+                          className="mb-1 block text-xs font-bold text-black sm:sr-only"
                         >
                           Qty
                         </label>
@@ -355,15 +323,11 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                               blockInvalidNumberKeys(e);
                               if (e.key === 'Enter') {
                                 e.preventDefault();
-                                if (isLastRow) {
-                                  onAddRow();
-                                } else {
-                                  const nextRow = rows[realIdx + 1];
-                                  if (nextRow) nameRefs.current[nextRow.id]?.focus();
-                                }
+                                priceRefs.current[row.id]?.focus();
+                                priceRefs.current[row.id]?.select();
                               }
                             }}
-                            className="h-9 w-10 rounded-md border border-[#eadcc6] bg-[#fffdfa] text-center font-mono text-sm font-bold text-[#2d0c0f] tabular-nums focus:border-[#740812] focus:outline-none"
+                            className="h-9 w-11 rounded-md border-2 border-black bg-white text-center font-mono text-sm font-bold text-black tabular-nums focus:border-[#dc2626] focus:outline-none"
                           />
                           <button
                             type="button"
@@ -376,10 +340,46 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                           </button>
                         </div>
                       </div>
+
+                      {/* Price (₹) */}
+                      <div className="sm:px-2.5 sm:py-2.5">
+                        <label
+                          htmlFor={`row-price-${row.id}`}
+                          className="mb-1 block text-xs font-bold text-black sm:sr-only"
+                        >
+                          Price (₹)
+                        </label>
+                        <input
+                          ref={(el) => {
+                            priceRefs.current[row.id] = el;
+                          }}
+                          id={`row-price-${row.id}`}
+                          type="number"
+                          inputMode="decimal"
+                          min="0"
+                          step="any"
+                          value={row.price}
+                          onChange={(e) => onUpdateRow(row.id, 'price', e.target.value)}
+                          onKeyDown={(e) => {
+                            blockInvalidNumberKeys(e);
+                            if (e.key === 'Enter') {
+                              e.preventDefault();
+                              if (isLastRow) {
+                                onAddRow();
+                              } else {
+                                const nextRow = rows[realIdx + 1];
+                                if (nextRow) nameRefs.current[nextRow.id]?.focus();
+                              }
+                            }
+                          }}
+                          placeholder="0.00"
+                          className="h-10 w-full rounded-lg border-2 border-black bg-white px-2 text-right font-mono text-sm font-bold text-black tabular-nums placeholder:text-black/50 focus:border-[#dc2626] focus:bg-white focus:outline-none sm:text-[15px]"
+                        />
+                      </div>
                     </div>
 
                     {/* Desktop Live Total */}
-                    <div className="hidden text-right font-mono text-[15px] font-bold text-[#2d0c0f] tabular-nums sm:flex sm:h-full sm:items-center sm:justify-end sm:border-r sm:border-[#efe2cd] sm:px-3 sm:py-3">
+                    <div className="hidden text-right font-mono text-[15px] font-bold text-black tabular-nums sm:flex sm:h-full sm:items-center sm:justify-end sm:px-3 sm:py-3">
                       {formatNumber(rowTotal)}
                     </div>
 
@@ -390,7 +390,7 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                         tabIndex={-1}
                         onClick={() => onRemoveRow(row.id)}
                         aria-label={`Remove item ${realIdx + 1}`}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-[#7c0e18] transition-colors hover:bg-rose-50 hover:text-[#4e040b]"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-black transition-colors hover:bg-red-50 hover:text-[#dc2626]"
                       >
                         <Trash2 className="h-5 w-5" />
                       </button>
@@ -418,21 +418,21 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
           className="overflow-hidden rounded-xl border border-[#dfb466] bg-[#fff5e1] shadow-sm"
         >
           {/* Red Summary Header with Gold Diamond */}
-          <div className="flex items-center justify-center gap-2.5 bg-gradient-to-b from-[#dc2626] to-[#991b1b] px-5 py-3 text-white">
+          <div className="flex items-center justify-center gap-2.5 bg-gradient-to-b from-[#ff5757] to-[#dc2626] px-5 py-3 text-black">
             <GoldDiamondIcon className="h-5 w-5 shrink-0" />
-            <h2 className="font-display text-lg font-bold tracking-tight">Bill Summary</h2>
+            <h2 className="font-display text-lg font-bold tracking-tight text-black">Bill Summary</h2>
           </div>
 
           {/* Summary Rows */}
-          <div className="space-y-3 px-5 py-4 text-sm text-[#2c0d10]">
+          <div className="space-y-3 px-5 py-4 text-sm text-black">
             {/* Customer Name & Mobile Number — for WhatsApp PDF delivery */}
             <div className="space-y-2.5 border-b border-[#e5c991] pb-3.5">
               <div className="space-y-1.5">
                 <label
                   htmlFor="summary-customer-name"
-                  className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-[#5e070f]"
+                  className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-black"
                 >
-                  <User className="h-3.5 w-3.5 text-[#740812]" />
+                  <User className="h-3.5 w-3.5 text-black" />
                   Customer Name
                 </label>
                 <input
@@ -442,20 +442,20 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                   value={customerName}
                   onChange={(e) => onCustomerNameChange(e.target.value)}
                   placeholder="Enter customer name"
-                  className="h-10 w-full rounded-lg border border-[#d6b377] bg-white px-3 text-sm font-medium text-[#2f0d10] placeholder:text-xs placeholder:font-normal placeholder:text-[#9c8274] focus:border-[#740812] focus:outline-none focus:ring-2 focus:ring-[#740812]/15"
+                  className="h-10 w-full rounded-lg border border-black bg-white px-3 text-sm font-medium text-black placeholder:text-xs placeholder:font-normal placeholder:text-black/55 focus:border-[#dc2626] focus:outline-none focus:ring-2 focus:ring-[#dc2626]/20"
                 />
               </div>
 
               <div className="space-y-1.5">
                 <label
                   htmlFor="summary-customer-phone"
-                  className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-[#5e070f]"
+                  className="flex items-center gap-1.5 text-xs font-bold tracking-wide text-black"
                 >
-                  <Phone className="h-3.5 w-3.5 text-[#740812]" />
+                  <Phone className="h-3.5 w-3.5 text-black" />
                   Customer Mobile Number
                 </label>
-                <div className="flex h-10 items-center overflow-hidden rounded-lg border border-[#d6b377] bg-white focus-within:border-[#740812] focus-within:ring-2 focus-within:ring-[#740812]/15">
-                  <span className="flex h-full items-center border-r border-[#e5c991] bg-[#fff4dd] px-2.5 font-mono text-xs font-bold text-[#5e070f] select-none">
+                <div className="flex h-10 items-center overflow-hidden rounded-lg border border-black bg-white focus-within:border-[#dc2626] focus-within:ring-2 focus-within:ring-[#dc2626]/20">
+                  <span className="flex h-full items-center border-r border-black/30 bg-[#fff4dd] px-2.5 font-mono text-xs font-bold text-black select-none">
                     +91
                   </span>
                   <input
@@ -469,19 +469,19 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                       onCustomerPhoneChange(cleaned);
                     }}
                     placeholder="10-digit WhatsApp number"
-                    className="h-full w-full px-3 font-mono text-sm font-semibold text-[#2f0d10] placeholder:font-sans placeholder:text-xs placeholder:font-normal placeholder:text-[#9c8274] focus:outline-none"
+                    className="h-full w-full px-3 font-mono text-sm font-semibold text-black placeholder:font-sans placeholder:text-xs placeholder:font-normal placeholder:text-black/55 focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold">Items</span>
+            <div className="flex items-center justify-between gap-2 text-black">
+              <span className="font-bold">Items</span>
               <span className="font-mono font-bold tabular-nums">: {itemCount}</span>
             </div>
 
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-semibold">Subtotal</span>
+            <div className="flex items-center justify-between gap-2 text-black">
+              <span className="font-bold">Subtotal</span>
               <span className="font-mono font-bold tabular-nums">
                 : {formatINR(summary.subtotal)}
               </span>
@@ -490,10 +490,10 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
             <div className="border-t border-[#d8ab4a]/70 pt-1" />
           </div>
 
-          {/* Red Grand Total Bar with Metallic Gold Amount */}
-          <div className="flex items-center justify-between gap-3 bg-gradient-to-b from-[#dc2626] to-[#991b1b] px-5 py-3.5 text-white">
-            <span className="font-display text-sm font-bold tracking-wide">Grand Total</span>
-            <span className="font-mono text-2xl font-bold tracking-tight text-[#ffd147] tabular-nums">
+          {/* Red Grand Total Bar with Black Text */}
+          <div className="flex items-center justify-between gap-3 bg-gradient-to-b from-[#ff5757] to-[#dc2626] px-5 py-3.5 text-black">
+            <span className="font-display text-sm font-bold tracking-wide text-black">Grand Total</span>
+            <span className="font-mono text-2xl font-bold tracking-tight text-black tabular-nums">
               {formatINR(summary.grandTotal)}
             </span>
           </div>
