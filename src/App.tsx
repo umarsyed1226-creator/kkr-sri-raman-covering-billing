@@ -817,33 +817,33 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Floating Maroon Pill Bar — Cleared Safely Left of the Jewellery Bust */}
-            <div className="relative flex items-center gap-0.5 rounded-full border border-[#e5b54b]/80 bg-gradient-to-b from-[#7f0b16] to-[#4d0309] px-2.5 py-1.5 text-white shadow-[0_8px_20px_rgba(68,5,10,0.28)] md:mr-[200px] lg:mr-[235px] xl:mr-[255px] 2xl:mr-[285px]">
+            {/* Right Floating Red Pill Bar — Cleared Safely Left of the Jewellery Bust */}
+            <div className="relative flex items-center gap-0.5 rounded-full border border-[#e5b54b]/80 bg-gradient-to-b from-[#ff5757] to-[#dc2626] px-2.5 py-1.5 text-black shadow-[0_8px_20px_rgba(185,28,28,0.28)] md:mr-[200px] lg:mr-[235px] xl:mr-[255px] 2xl:mr-[285px]">
               {/* Current Date */}
-              <div className="hidden items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-[#fff7e6] sm:inline-flex whitespace-nowrap shrink-0">
-                <Calendar className="h-3.5 w-3.5 text-[#f6cc5f]" />
+              <div className="hidden items-center gap-1.5 px-2.5 py-1 text-xs font-bold text-black sm:inline-flex whitespace-nowrap shrink-0">
+                <Calendar className="h-3.5 w-3.5 text-black" />
                 <span className="tabular-nums">{headerDateStr}</span>
               </div>
 
               <span
                 aria-hidden="true"
-                className="hidden h-4 w-px bg-[#f4c95e]/35 sm:block"
+                className="hidden h-4 w-px bg-black/25 sm:block"
               />
 
               {/* Saved Bills Trigger */}
               <button
                 type="button"
                 onClick={() => setHistoryOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold text-[#fff7e6] transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#f4c95e] whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold text-black transition-colors hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-black whitespace-nowrap shrink-0"
               >
-                <History className="h-3.5 w-3.5 text-[#f6cc5f]" />
+                <History className="h-3.5 w-3.5 text-black" />
                 <span>Saved Bills</span>
-                <span className="font-mono text-[#ffd147] tabular-nums">
+                <span className="font-mono font-bold text-black tabular-nums">
                   ({bills.length})
                 </span>
               </button>
 
-              <span aria-hidden="true" className="h-4 w-px bg-[#f4c95e]/35" />
+              <span aria-hidden="true" className="h-4 w-px bg-black/25" />
 
               {/* Admin Dropdown */}
               <div ref={adminMenuRef} className="relative">
@@ -852,19 +852,19 @@ export default function App() {
                   onClick={() => setAdminMenuOpen((v) => !v)}
                   aria-expanded={adminMenuOpen}
                   aria-haspopup="menu"
-                  className="inline-flex items-center gap-2 rounded-full px-2.5 py-0.5 text-left text-[#fff7e6] transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-[#f4c95e] whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-2 rounded-full px-2.5 py-0.5 text-left text-black transition-colors hover:bg-black/10 focus-visible:outline-2 focus-visible:outline-black whitespace-nowrap shrink-0"
                 >
-                  <User className="h-3.5 w-3.5 shrink-0 text-[#f6cc5f]" />
+                  <User className="h-3.5 w-3.5 shrink-0 text-black" />
                   <span className="flex flex-col leading-tight">
-                    <span className="text-[8px] font-semibold tracking-wider text-[#f6cc5f]/90 uppercase">
+                    <span className="text-[8px] font-bold tracking-wider text-black/80 uppercase">
                       Signed in as
                     </span>
-                    <span className="text-xs font-bold text-[#fff7e6]">
+                    <span className="text-xs font-bold text-black">
                       {authUser || 'Admin'}
                     </span>
                   </span>
                   <ChevronDown
-                    className={`h-3.5 w-3.5 shrink-0 text-[#f6cc5f] transition-transform ${
+                    className={`h-3.5 w-3.5 shrink-0 text-black transition-transform ${
                       adminMenuOpen ? 'rotate-180' : ''
                     }`}
                   />
@@ -926,9 +926,9 @@ export default function App() {
                 <stop offset="100%" stopColor="#a86907" />
               </linearGradient>
               <linearGradient id="hdrWaveMaroon" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#5d040b" />
-                <stop offset="48%" stopColor="#880d18" />
-                <stop offset="100%" stopColor="#4f0309" />
+                <stop offset="0%" stopColor="#991b1b" />
+                <stop offset="48%" stopColor="#dc2626" />
+                <stop offset="100%" stopColor="#991b1b" />
               </linearGradient>
             </defs>
             {/* Upper metallic gold ribbon */}
@@ -994,9 +994,9 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleEditGeneratedBill}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#d9b26f] bg-[#fff5e1] px-3.5 py-2 text-xs font-bold text-[#5e070f] transition-colors hover:bg-[#fae8c6] whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-red-400 bg-[#fff5e1] px-3.5 py-2 text-xs font-bold text-black transition-colors hover:bg-red-50 whitespace-nowrap shrink-0"
                 >
-                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <ArrowLeft className="h-3.5 w-3.5 text-black" />
                   Edit Items
                 </button>
 
@@ -1004,7 +1004,7 @@ export default function App() {
                 <div
                   role="group"
                   aria-label="Bill language"
-                  className="inline-flex items-center rounded-xl border border-[#d9b26f] bg-white p-0.5 shadow-xs"
+                  className="inline-flex items-center rounded-xl border border-red-400 bg-white p-0.5 shadow-xs"
                 >
                   <button
                     type="button"
@@ -1012,8 +1012,8 @@ export default function App() {
                     style={{ fontFamily: '"Noto Sans Tamil", sans-serif' }}
                     className={`rounded-lg px-3 py-1 text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
                       generatedBill.language === 'ta'
-                        ? 'bg-[#6b0711] text-white'
-                        : 'text-[#5e070f] hover:bg-[#fff4dd]'
+                        ? 'bg-[#ef4444] text-black'
+                        : 'text-black hover:bg-red-50'
                     }`}
                   >
                     தமிழ்
@@ -1023,8 +1023,8 @@ export default function App() {
                     onClick={() => handleSwitchGeneratedLanguage('en')}
                     className={`rounded-lg px-3 py-1 text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
                       generatedBill.language === 'en'
-                        ? 'bg-[#6b0711] text-white'
-                        : 'text-[#5e070f] hover:bg-[#fff4dd]'
+                        ? 'bg-[#ef4444] text-black'
+                        : 'text-black hover:bg-red-50'
                     }`}
                   >
                     English
@@ -1034,9 +1034,9 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleStartNewBill}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#d9b26f] bg-[#fff5e1] px-3.5 py-2 text-xs font-bold text-[#5e070f] transition-colors hover:bg-[#fae8c6] whitespace-nowrap shrink-0"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-red-400 bg-[#fff5e1] px-3.5 py-2 text-xs font-bold text-black transition-colors hover:bg-red-50 whitespace-nowrap shrink-0"
                 >
-                  <FilePlus2 className="h-3.5 w-3.5" />
+                  <FilePlus2 className="h-3.5 w-3.5 text-black" />
                   New Bill
                 </button>
               </div>
@@ -1083,7 +1083,7 @@ export default function App() {
                               'success'
                             );
                           }}
-                          className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-bold text-white shadow-[0_6px_14px_rgba(5,150,105,0.25)] transition-colors hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 whitespace-nowrap"
+                          className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-emerald-700 bg-emerald-400 px-4 text-sm font-bold text-black shadow-[0_6px_14px_rgba(5,150,105,0.25)] transition-colors hover:bg-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 whitespace-nowrap"
                         >
                           <WhatsAppIcon className="h-4 w-4" />
                           <span>Send To</span>
@@ -1092,7 +1092,7 @@ export default function App() {
                         <button
                           type="button"
                           onClick={() => setSendToBill(generatedBill)}
-                          className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-sm font-bold text-white shadow-[0_6px_14px_rgba(5,150,105,0.25)] transition-colors hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 whitespace-nowrap"
+                          className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-emerald-700 bg-emerald-400 px-4 text-sm font-bold text-black shadow-[0_6px_14px_rgba(5,150,105,0.25)] transition-colors hover:bg-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 whitespace-nowrap"
                         >
                           <WhatsAppIcon className="h-4 w-4" />
                           <span>Send To</span>
@@ -1103,7 +1103,7 @@ export default function App() {
                         type="button"
                         onClick={() => void handleShareGeneratedPdf()}
                         disabled={isSharingPdf}
-                        className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-sky-700 px-4 text-sm font-bold text-white shadow-[0_6px_14px_rgba(3,105,161,0.22)] transition-colors hover:bg-sky-800 disabled:cursor-wait disabled:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 whitespace-nowrap"
+                        className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-sky-700 bg-sky-400 px-4 text-sm font-bold text-black shadow-[0_6px_14px_rgba(3,105,161,0.22)] transition-colors hover:bg-sky-500 disabled:cursor-wait disabled:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-700 whitespace-nowrap"
                       >
                         {isSharingPdf ? (
                           <>
@@ -1147,7 +1147,7 @@ export default function App() {
                         type="button"
                         onClick={handlePrintGeneratedBill}
                         disabled={isPrinting}
-                        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#e3b046]/55 bg-gradient-to-b from-[#7f0a15] to-[#58040b] px-4 text-sm font-bold text-white shadow-sm transition-colors hover:from-[#8f0c19] hover:to-[#69050e] disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#740812] whitespace-nowrap"
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#b91c1c] bg-gradient-to-b from-[#ff5757] to-[#dc2626] px-4 text-sm font-bold text-black shadow-sm transition-colors hover:from-[#ff6b6b] hover:to-[#ef4444] disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dc2626] whitespace-nowrap"
                       >
                         <Printer className="h-4 w-4" />
                         {isPrinting ? 'Printing...' : 'Print'}
@@ -1157,7 +1157,7 @@ export default function App() {
                         type="button"
                         onClick={() => void handleDownloadBillPdf(generatedBill)}
                         disabled={isDownloading}
-                        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#d9b26f] bg-[#fff5e1] px-4 text-xs font-bold text-[#5e070f] transition-colors hover:bg-[#fae8c6] disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-[#740812] whitespace-nowrap"
+                        className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-red-400 bg-[#fff5e1] px-4 text-xs font-bold text-black transition-colors hover:bg-red-50 disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-[#dc2626] whitespace-nowrap"
                       >
                         <Download className="h-4 w-4" />
                         {isDownloading ? 'Downloading...' : 'Download PDF'}
@@ -1222,10 +1222,10 @@ export default function App() {
                 key={toast.id}
                 className={`pointer-events-auto flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-xs font-semibold shadow-lg ${
                   toast.tone === 'success'
-                    ? 'border-[#e0aa3a] bg-[#52040a] text-[#fff8e7]'
+                    ? 'border-[#e0aa3a] bg-[#991b1b] text-[#fff8e7]'
                     : toast.tone === 'warning'
-                      ? 'border-amber-400 bg-[#52040a] text-amber-100'
-                      : 'border-[#c69345] bg-[#52040a] text-[#fff8e7]'
+                      ? 'border-amber-400 bg-[#991b1b] text-amber-100'
+                      : 'border-[#c69345] bg-[#991b1b] text-[#fff8e7]'
                 }`}
               >
                 <span>{toast.text}</span>

@@ -73,14 +73,14 @@ export const BillHistoryDrawer: React.FC<BillHistoryDrawerProps> = ({
       aria-labelledby="history-drawer-title"
     >
       {/* Full-Width Top Header */}
-      <header className="flex shrink-0 items-center justify-between gap-4 border-b-2 border-[#e0aa3a] bg-gradient-to-b from-[#7b0a14] to-[#52040a] px-5 py-4 text-white sm:px-8">
+      <header className="flex shrink-0 items-center justify-between gap-4 border-b-2 border-[#e0aa3a] bg-gradient-to-b from-[#dc2626] to-[#991b1b] px-5 py-4 text-white sm:px-8">
         <div className="flex items-center gap-4">
           <button
             type="button"
             onClick={handleClose}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#e0aa3a]/50 bg-white/10 px-3.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 whitespace-nowrap shrink-0"
+            className="inline-flex h-10 items-center gap-2 rounded-lg border border-black/30 bg-[#fff5e1] px-3.5 text-sm font-bold text-black transition-colors hover:bg-red-50 whitespace-nowrap shrink-0"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <ArrowLeft className="h-4 w-4 text-black" />
             <span>Back</span>
           </button>
           <div>

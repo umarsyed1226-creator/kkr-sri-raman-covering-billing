@@ -123,7 +123,7 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
       {/* Top Toolbar: New Bill Ribbon Tab + Bill Size Selector + Search Item */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center gap-3 rounded-r-full rounded-l-xl border border-[#e3b046]/60 bg-gradient-to-b from-[#7a0a14] to-[#56040b] px-5 py-2.5 text-white shadow-[0_6px_14px_rgba(88,6,12,0.25)] sm:px-7">
+          <div className="inline-flex items-center gap-3 rounded-r-full rounded-l-xl border border-[#e3b046]/60 bg-gradient-to-b from-[#dc2626] to-[#991b1b] px-5 py-2.5 text-white shadow-[0_6px_14px_rgba(153,27,27,0.28)] sm:px-7">
             <ShoppingCart className="h-5 w-5 text-[#fff6e0]" />
             <h1 className="font-display text-lg font-bold tracking-tight sm:text-xl whitespace-nowrap">
               New Bill
@@ -138,7 +138,7 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
 
           {/* Bill / Paper Size Selector */}
           <div className="relative inline-flex items-center">
-            <Printer className="pointer-events-none absolute left-3 h-4 w-4 text-[#740812]" />
+            <Printer className="pointer-events-none absolute left-3 h-4 w-4 text-[#b91c1c]" />
             <label htmlFor="bill-paper-size" className="sr-only">
               Bill paper size
             </label>
@@ -146,7 +146,7 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
               id="bill-paper-size"
               value={paperSize}
               onChange={(e) => onPaperSizeChange(e.target.value as BillPaperSize)}
-              className="h-10 cursor-pointer appearance-none rounded-xl border border-[#d6b377] bg-[#fff5e1] pl-9 pr-8 text-xs font-bold text-[#5e070f] shadow-xs transition-colors hover:bg-[#fae8c6] focus:border-[#740812] focus:outline-none focus:ring-2 focus:ring-[#740812]/15 sm:text-sm"
+              className="h-10 cursor-pointer appearance-none rounded-xl border border-red-400 bg-[#fff5e1] pl-9 pr-8 text-xs font-bold text-black shadow-xs transition-colors hover:bg-[#fae8c6] focus:border-[#dc2626] focus:outline-none focus:ring-2 focus:ring-[#dc2626]/20 sm:text-sm"
             >
               {BILL_PAPER_SIZES.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -154,20 +154,20 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute right-2.5 h-4 w-4 text-[#740812]" />
+            <ChevronDown className="pointer-events-none absolute right-2.5 h-4 w-4 text-[#b91c1c]" />
           </div>
         </div>
 
         {/* Search Item Input */}
         <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6e0a15]" />
+          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#b91c1c]" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search Item..."
             aria-label="Search item in current bill"
-            className="h-10 w-full rounded-lg border border-[#d6b898] bg-white pl-10 pr-3 text-sm text-[#3d1215] placeholder:text-[#8f7465] shadow-xs focus:border-[#740812] focus:outline-none focus:ring-2 focus:ring-[#740812]/15"
+            className="h-10 w-full rounded-lg border border-red-300 bg-white pl-10 pr-3 text-sm text-black placeholder:text-red-900/50 shadow-xs focus:border-[#dc2626] focus:outline-none focus:ring-2 focus:ring-[#dc2626]/20"
           />
         </div>
       </div>
@@ -177,12 +177,12 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
         {/* Left Maroon-Header Item Table Card */}
         <div className="flex min-h-[290px] flex-col overflow-visible rounded-xl border border-[#dfcba8] bg-white shadow-xs">
           {/* Table Header (Desktop/Tablet) */}
-          <div className="hidden grid-cols-[54px_minmax(0,1fr)_128px_138px_124px_64px] items-center overflow-hidden rounded-t-[11px] bg-gradient-to-b from-[#7f0a15] to-[#5d050c] text-sm font-bold text-white sm:grid">
-            <div className="border-r border-[#9a2a33]/60 px-2 py-3 text-center">S.No</div>
-            <div className="border-r border-[#9a2a33]/60 px-4 py-3 text-center">Item Name</div>
-            <div className="border-r border-[#9a2a33]/60 px-3 py-3 text-center">Price (₹)</div>
-            <div className="border-r border-[#9a2a33]/60 px-2 py-3 text-center">Qty</div>
-            <div className="border-r border-[#9a2a33]/60 px-3 py-3 text-center">Total (₹)</div>
+          <div className="hidden grid-cols-[54px_minmax(0,1fr)_128px_138px_124px_64px] items-center overflow-hidden rounded-t-[11px] bg-gradient-to-b from-[#dc2626] to-[#991b1b] text-sm font-bold text-white sm:grid">
+            <div className="border-r border-red-400/50 px-2 py-3 text-center">S.No</div>
+            <div className="border-r border-red-400/50 px-4 py-3 text-center">Item Name</div>
+            <div className="border-r border-red-400/50 px-3 py-3 text-center">Price (₹)</div>
+            <div className="border-r border-red-400/50 px-2 py-3 text-center">Qty</div>
+            <div className="border-r border-red-400/50 px-3 py-3 text-center">Total (₹)</div>
             <div className="px-2 py-3 text-center">Action</div>
           </div>
 
@@ -336,7 +336,7 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                             tabIndex={-1}
                             onClick={() => onStepRowQty(row.id, -1)}
                             aria-label={`Decrease quantity for item ${realIdx + 1}`}
-                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#d69f9f] bg-white text-[#740812] transition-colors hover:border-[#740812] hover:bg-[#740812] hover:text-white"
+                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-red-400 bg-white text-black transition-colors hover:border-[#dc2626] hover:bg-[#ef4444] hover:text-black"
                           >
                             <Minus className="h-3.5 w-3.5" />
                           </button>
@@ -370,7 +370,7 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                             tabIndex={-1}
                             onClick={() => onStepRowQty(row.id, 1)}
                             aria-label={`Increase quantity for item ${realIdx + 1}`}
-                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#d69f9f] bg-white text-[#740812] transition-colors hover:border-[#740812] hover:bg-[#740812] hover:text-white"
+                            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-red-400 bg-white text-black transition-colors hover:border-[#dc2626] hover:bg-[#ef4444] hover:text-black"
                           >
                             <Plus className="h-3.5 w-3.5" />
                           </button>
@@ -417,8 +417,8 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
           aria-label="Bill summary"
           className="overflow-hidden rounded-xl border border-[#dfb466] bg-[#fff5e1] shadow-sm"
         >
-          {/* Maroon Summary Header with Gold Diamond */}
-          <div className="flex items-center justify-center gap-2.5 bg-gradient-to-b from-[#7f0a15] to-[#5a040c] px-5 py-3 text-white">
+          {/* Red Summary Header with Gold Diamond */}
+          <div className="flex items-center justify-center gap-2.5 bg-gradient-to-b from-[#dc2626] to-[#991b1b] px-5 py-3 text-white">
             <GoldDiamondIcon className="h-5 w-5 shrink-0" />
             <h2 className="font-display text-lg font-bold tracking-tight">Bill Summary</h2>
           </div>
@@ -490,8 +490,8 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
             <div className="border-t border-[#d8ab4a]/70 pt-1" />
           </div>
 
-          {/* Maroon Grand Total Bar with Metallic Gold Amount */}
-          <div className="flex items-center justify-between gap-3 bg-gradient-to-b from-[#7b0a14] to-[#52040a] px-5 py-3.5 text-white">
+          {/* Red Grand Total Bar with Metallic Gold Amount */}
+          <div className="flex items-center justify-between gap-3 bg-gradient-to-b from-[#dc2626] to-[#991b1b] px-5 py-3.5 text-white">
             <span className="font-display text-sm font-bold tracking-wide">Grand Total</span>
             <span className="font-mono text-2xl font-bold tracking-tight text-[#ffd147] tabular-nums">
               {formatINR(summary.grandTotal)}
@@ -506,18 +506,18 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
           <button
             type="button"
             onClick={onAddRow}
-            className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#e3b046]/50 bg-gradient-to-b from-[#7f0a15] to-[#58040b] px-5 text-sm font-bold text-white shadow-[0_6px_14px_rgba(88,6,12,0.22)] transition-all hover:from-[#8f0c19] hover:to-[#69050e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#740812] whitespace-nowrap shrink-0"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#b91c1c] bg-gradient-to-b from-[#ff5757] to-[#dc2626] px-5 text-sm font-bold text-black shadow-[0_6px_14px_rgba(220,38,38,0.28)] transition-all hover:from-[#ff6b6b] hover:to-[#ef4444] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dc2626] whitespace-nowrap shrink-0"
           >
-            <Plus className="h-4 w-4" />
+            <Plus className="h-4 w-4 text-black" />
             Add Item
           </button>
 
           <button
             type="button"
             onClick={onClearAll}
-            className="inline-flex h-11 items-center gap-2 rounded-xl border border-[#d9b26f] bg-[#fff6e3] px-5 text-sm font-bold text-[#610912] shadow-xs transition-colors hover:bg-[#fae9c8] whitespace-nowrap shrink-0"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-red-400 bg-[#fff6e3] px-5 text-sm font-bold text-black shadow-xs transition-colors hover:bg-red-50 whitespace-nowrap shrink-0"
           >
-            <RotateCcw className="h-4 w-4" />
+            <RotateCcw className="h-4 w-4 text-black" />
             Clear
           </button>
         </div>
@@ -526,7 +526,7 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
           <button
             type="button"
             onClick={onShareWhatsAppDirect}
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-600 px-5 text-sm font-bold text-white shadow-[0_6px_14px_rgba(5,150,105,0.22)] transition-colors hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 whitespace-nowrap shrink-0"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-emerald-700 bg-emerald-400 px-5 text-sm font-bold text-black shadow-[0_6px_14px_rgba(5,150,105,0.22)] transition-colors hover:bg-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 whitespace-nowrap shrink-0"
           >
             <WhatsAppIcon className="h-4 w-4" />
             WhatsApp
@@ -535,9 +535,9 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
           <button
             type="button"
             onClick={onGenerateBillOk}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#e3b046]/55 bg-gradient-to-b from-[#7f0a15] to-[#58040b] px-6 text-sm font-bold text-white shadow-[0_6px_14px_rgba(88,6,12,0.25)] transition-all hover:from-[#8f0c19] hover:to-[#69050e] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#740812] whitespace-nowrap shrink-0"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-[#b91c1c] bg-gradient-to-b from-[#ff5757] to-[#dc2626] px-6 text-sm font-bold text-black shadow-[0_6px_14px_rgba(220,38,38,0.28)] transition-all hover:from-[#ff6b6b] hover:to-[#ef4444] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dc2626] whitespace-nowrap shrink-0"
           >
-            <Check className="h-4 w-4" />
+            <Check className="h-4 w-4 text-black" />
             Generate Bill
           </button>
         </div>

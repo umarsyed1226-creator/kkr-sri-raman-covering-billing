@@ -205,7 +205,7 @@ export const SendToModal: React.FC<SendToModalProps> = ({
     >
       <div className="my-auto flex max-h-[calc(100vh-1.5rem)] w-full max-w-md flex-col overflow-hidden rounded-2xl border-2 border-[#e0aa3a] bg-[#fffaf0] shadow-2xl">
         {/* Header */}
-        <div className="flex shrink-0 items-center justify-between border-b border-[#e0aa3a]/40 bg-gradient-to-b from-[#7b0a14] to-[#52040a] px-5 py-3.5 text-white">
+        <div className="flex shrink-0 items-center justify-between border-b border-[#e0aa3a]/40 bg-gradient-to-b from-[#dc2626] to-[#991b1b] px-5 py-3.5 text-white">
           <div className="flex items-center gap-2.5">
             <WhatsAppIcon className="h-5 w-5 text-[#4ade80] shrink-0" />
             <div>
@@ -259,7 +259,7 @@ export const SendToModal: React.FC<SendToModalProps> = ({
                     type="button"
                     onClick={() => onChangeLanguage('ta')}
                     className={`px-2 py-0.5 transition-colors ${
-                      isTamil ? 'bg-[#740812] text-white' : 'text-[#5e070f] hover:bg-[#fff4dd]'
+                      isTamil ? 'bg-[#ef4444] text-black' : 'text-black hover:bg-red-50'
                     }`}
                   >
                     தமிழ்
@@ -268,7 +268,7 @@ export const SendToModal: React.FC<SendToModalProps> = ({
                     type="button"
                     onClick={() => onChangeLanguage('en')}
                     className={`px-2 py-0.5 transition-colors ${
-                      !isTamil ? 'bg-[#740812] text-white' : 'text-[#5e070f] hover:bg-[#fff4dd]'
+                      !isTamil ? 'bg-[#ef4444] text-black' : 'text-black hover:bg-red-50'
                     }`}
                   >
                     EN
@@ -358,7 +358,7 @@ export const SendToModal: React.FC<SendToModalProps> = ({
               target={isPhoneValid ? '_blank' : undefined}
               rel={isPhoneValid ? 'noopener noreferrer' : undefined}
               onClick={handleSendTextClick}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-5 text-sm font-bold text-white shadow-sm transition-colors hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 whitespace-nowrap"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-emerald-700 bg-emerald-400 px-5 text-sm font-bold text-black shadow-sm transition-colors hover:bg-emerald-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 whitespace-nowrap"
             >
               <WhatsAppIcon className="h-5 w-5" />
               <span>{isTamil ? 'WhatsApp-ல் பில் அனுப்பு' : 'Send Text Bill on WhatsApp'}</span>
@@ -370,16 +370,16 @@ export const SendToModal: React.FC<SendToModalProps> = ({
                 type="button"
                 onClick={() => void handleSharePdf()}
                 disabled={isSharing || isDownloading}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl bg-sky-700 px-3 text-xs font-bold text-white transition-colors hover:bg-sky-800 disabled:cursor-wait disabled:opacity-70 whitespace-nowrap"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-sky-700 bg-sky-400 px-3 text-xs font-bold text-black transition-colors hover:bg-sky-500 disabled:cursor-wait disabled:opacity-70 whitespace-nowrap"
               >
                 {isSharing ? (
                   <>
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-black" />
                     <span>{isTamil ? 'தயாராகிறது...' : 'Sharing...'}</span>
                   </>
                 ) : (
                   <>
-                    <Share2 className="h-3.5 w-3.5" />
+                    <Share2 className="h-3.5 w-3.5 text-black" />
                     <span>{isTamil ? 'PDF பகிர்' : 'Share PDF'}</span>
                   </>
                 )}
@@ -389,16 +389,16 @@ export const SendToModal: React.FC<SendToModalProps> = ({
                 type="button"
                 onClick={() => void handleDownloadPdf()}
                 disabled={isDownloading || isSharing}
-                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-[#d9b26f] bg-[#fff4dd] px-3 text-xs font-bold text-[#5e070f] transition-colors hover:bg-[#fae6be] disabled:cursor-wait disabled:opacity-70 whitespace-nowrap"
+                className="inline-flex h-10 items-center justify-center gap-1.5 rounded-xl border border-red-400 bg-[#fff4dd] px-3 text-xs font-bold text-black transition-colors hover:bg-red-50 disabled:cursor-wait disabled:opacity-70 whitespace-nowrap"
               >
                 {isDownloading ? (
                   <>
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    <Loader2 className="h-3.5 w-3.5 animate-spin text-black" />
                     <span>{isTamil ? 'பதிவிறக்கம்...' : 'Preparing...'}</span>
                   </>
                 ) : (
                   <>
-                    <Download className="h-3.5 w-3.5" />
+                    <Download className="h-3.5 w-3.5 text-black" />
                     <span>{isTamil ? 'PDF பதிவிறக்கு' : 'Download PDF'}</span>
                   </>
                 )}
@@ -409,7 +409,7 @@ export const SendToModal: React.FC<SendToModalProps> = ({
               type="button"
               onClick={onClose}
               disabled={isDownloading || isSharing}
-              className="inline-flex h-9 w-full items-center justify-center rounded-xl border border-[#dfcba8] bg-white px-4 text-xs font-semibold text-[#5e070f] transition-colors hover:bg-[#fff4dd] disabled:opacity-50"
+              className="inline-flex h-9 w-full items-center justify-center rounded-xl border border-red-300 bg-white px-4 text-xs font-bold text-black transition-colors hover:bg-red-50 disabled:opacity-50"
             >
               {isTamil ? 'மூடு' : 'Close'}
             </button>

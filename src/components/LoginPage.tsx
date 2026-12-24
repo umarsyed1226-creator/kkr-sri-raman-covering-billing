@@ -136,7 +136,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   };
 
   return (
-    <div className="no-print relative flex min-h-screen w-full flex-col overflow-x-hidden bg-[#3c0308] lg:h-screen lg:flex-row lg:overflow-hidden">
+    <div className="no-print relative flex min-h-screen w-full flex-col overflow-x-hidden bg-[#7f1d1d] lg:h-screen lg:flex-row lg:overflow-hidden">
       {/* Left Showroom Showcase Panel (~58% desktop) */}
       <section
         aria-label="K.K.R Sri Raman Covering showcase"
@@ -187,8 +187,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               <stop offset="100%" stopColor="#9d640b" />
             </linearGradient>
             <linearGradient id="cornerMaroonFill" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#690712" />
-              <stop offset="100%" stopColor="#3c0208" />
+              <stop offset="0%" stopColor="#dc2626" />
+              <stop offset="100%" stopColor="#991b1b" />
             </linearGradient>
           </defs>
           <path
@@ -448,7 +448,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
           {/* Ornamental Maroon Banner */}
           <div className="relative mt-2 flex items-center justify-center">
-            <div className="rounded-full border-2 border-[#e0aa3a] bg-gradient-to-b from-[#6c0913] to-[#420309] px-5 py-1 shadow-[0_6px_14px_rgba(68,8,12,0.35)] sm:px-8 sm:py-1.5">
+            <div className="rounded-full border-2 border-[#e0aa3a] bg-gradient-to-b from-[#dc2626] to-[#991b1b] px-5 py-1 shadow-[0_6px_14px_rgba(153,27,27,0.35)] sm:px-8 sm:py-1.5">
               <p className="font-tamil-serif text-xs font-semibold tracking-wide text-[#fff7e2] sm:text-sm lg:text-base whitespace-nowrap">
                 மொத்தம் மற்றும் சில்லரை விற்பனை
               </p>
@@ -488,8 +488,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             <stop offset="100%" stopColor="#6f3f04" />
           </linearGradient>
           <linearGradient id="waveMaroonBg" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#4c040b" />
-            <stop offset="100%" stopColor="#3c0308" />
+            <stop offset="0%" stopColor="#b91c1c" />
+            <stop offset="100%" stopColor="#7f1d1d" />
           </linearGradient>
         </defs>
         <path
@@ -511,10 +511,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         />
       </svg>
 
-      {/* Right Royal Maroon Damask Login Panel (~42% desktop) */}
+      {/* Right Royal Red Damask Login Panel (~42% desktop) */}
       <section
         aria-label="Counter sign in"
-        className="relative flex w-full flex-1 flex-col items-center justify-center overflow-hidden bg-[#3c0308] px-5 py-12 sm:px-10 lg:min-h-screen lg:w-[42%] lg:pl-12 lg:pr-10"
+        className="relative flex w-full flex-1 flex-col items-center justify-center overflow-hidden bg-[#7f1d1d] px-5 py-12 sm:px-10 lg:min-h-screen lg:w-[42%] lg:pl-12 lg:pr-10"
       >
         {/* Damask Background Texture */}
         <img
@@ -522,11 +522,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           alt=""
           aria-hidden="true"
           referrerPolicy="no-referrer"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-85"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-50 mix-blend-multiply"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#450309]/55 via-[#3d0208]/35 to-[#280105]/65"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#b91c1c]/65 via-[#991b1b]/55 to-[#7f1d1d]/75"
         />
 
         {/* Top-Right Decorative Gold Diamond Emblem */}
@@ -553,7 +553,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           <div className="relative rounded-[18px] border border-[#d69f38]/55 bg-[#fffbf2] px-6 pb-7 pt-12 sm:px-8 sm:pb-8 sm:pt-14">
             {/* Overlapping Maroon & Gold Ribbon "Login" Header */}
             <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
-              <div className="flex items-center gap-3 rounded-full border-2 border-[#f0c65f] bg-gradient-to-b from-[#6d0813] to-[#410208] px-8 py-2.5 shadow-[0_10px_24px_rgba(32,0,4,0.45)] sm:px-10">
+              <div className="flex items-center gap-3 rounded-full border-2 border-[#f0c65f] bg-gradient-to-b from-[#dc2626] to-[#991b1b] px-8 py-2.5 shadow-[0_10px_24px_rgba(127,29,29,0.45)] sm:px-10">
                 <Lock className="h-6 w-6 shrink-0 text-[#f5cc63]" />
                 <span className="font-luxury text-2xl font-bold tracking-wide text-white sm:text-[28px]">
                   {needsSetup ? 'Setup' : 'Login'}
@@ -726,20 +726,20 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   </div>
                 )}
 
-                {/* Primary Deep Maroon Login Button */}
+                {/* Primary Red Login Button with Black Text */}
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#e3b046]/70 bg-gradient-to-b from-[#740914] to-[#4c040b] px-6 text-base font-bold tracking-wide text-white shadow-[0_8px_18px_rgba(72,4,10,0.35)] transition-all hover:from-[#830c19] hover:to-[#59050d] disabled:cursor-wait disabled:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6e0813]"
+                  className="mt-1 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-[#b91c1c] bg-gradient-to-b from-[#ff5757] to-[#dc2626] px-6 text-base font-bold tracking-wide text-black shadow-[0_8px_18px_rgba(220,38,38,0.35)] transition-all hover:from-[#ff6b6b] hover:to-[#ef4444] disabled:cursor-wait disabled:opacity-75 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#dc2626]"
                 >
                   {isSubmitting ? (
                     <>
-                      <Loader2 className="h-5 w-5 animate-spin text-[#f6d672]" />
+                      <Loader2 className="h-5 w-5 animate-spin text-black" />
                       <span>{needsSetup ? 'Saving Login...' : 'Signing In...'}</span>
                     </>
                   ) : (
                     <>
-                      <LogIn className="h-5 w-5 text-[#f6d672]" />
+                      <LogIn className="h-5 w-5 text-black" />
                       <span>{needsSetup ? 'Create Login' : 'Login'}</span>
                     </>
                   )}

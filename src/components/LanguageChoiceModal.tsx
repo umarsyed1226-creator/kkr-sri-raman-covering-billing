@@ -49,7 +49,7 @@ export const LanguageChoiceModal: React.FC<LanguageChoiceModalProps> = ({
       }}
     >
       <div className="w-full max-w-md overflow-hidden rounded-2xl border-2 border-[#e0aa3a] bg-[#fffaf0] shadow-2xl">
-        <div className="flex items-center justify-between border-b border-[#e0aa3a]/40 bg-gradient-to-b from-[#7b0a14] to-[#52040a] px-5 py-4 text-white">
+        <div className="flex items-center justify-between border-b border-[#e0aa3a]/40 bg-gradient-to-b from-[#dc2626] to-[#991b1b] px-5 py-4 text-white">
           <div className="flex items-center gap-2.5">
             <Languages className="h-5 w-5 text-[#f6cc5f] shrink-0" />
             <div>
@@ -88,24 +88,24 @@ export const LanguageChoiceModal: React.FC<LanguageChoiceModalProps> = ({
             <button
               type="button"
               onClick={() => onSelect('ta')}
-              className="flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-[#dfc38c] bg-white px-4 py-5 text-center transition-colors hover:border-[#740812] hover:bg-[#fff4dd] focus-visible:outline-2 focus-visible:outline-[#740812]"
+              className="flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-red-400 bg-white px-4 py-5 text-center transition-colors hover:border-[#dc2626] hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-[#dc2626]"
             >
               <span
                 style={{ fontFamily: '"Noto Sans Tamil", sans-serif' }}
-                className="text-xl font-bold text-[#5e070f]"
+                className="text-xl font-bold text-black"
               >
                 தமிழ்
               </span>
-              <span className="text-xs font-medium text-[#70493e]">Tamil Bill</span>
+              <span className="text-xs font-medium text-black">Tamil Bill</span>
             </button>
 
             <button
               type="button"
               onClick={() => onSelect('en')}
-              className="flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-[#dfc38c] bg-white px-4 py-5 text-center transition-colors hover:border-[#740812] hover:bg-[#fff4dd] focus-visible:outline-2 focus-visible:outline-[#740812]"
+              className="flex flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-red-400 bg-white px-4 py-5 text-center transition-colors hover:border-[#dc2626] hover:bg-red-50 focus-visible:outline-2 focus-visible:outline-[#dc2626]"
             >
-              <span className="font-luxury text-xl font-bold text-[#5e070f]">English</span>
-              <span className="text-xs font-medium text-[#70493e]">English Bill</span>
+              <span className="font-luxury text-xl font-bold text-black">English</span>
+              <span className="text-xs font-medium text-black">English Bill</span>
             </button>
           </div>
         </div>
