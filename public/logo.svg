@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 260" width="600" height="260">
+  <defs>
+    <linearGradient id="logoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#690712" />
+      <stop offset="50%" stop-color="#48030a" />
+      <stop offset="100%" stop-color="#2c0105" />
+    </linearGradient>
+    <linearGradient id="logoGoldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff7be" />
+      <stop offset="22%" stop-color="#f8d264" />
+      <stop offset="48%" stop-color="#cf8e16" />
+      <stop offset="68%" stop-color="#f7d872" />
+      <stop offset="88%" stop-color="#b0700a" />
+      <stop offset="100%" stop-color="#7d4804" />
+    </linearGradient>
+    <linearGradient id="logoCrownGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff6b8" />
+      <stop offset="32%" stop-color="#f3ca55" />
+      <stop offset="68%" stop-color="#bf8111" />
+      <stop offset="100%" stop-color="#7e4a04" />
+    </linearGradient>
+    <radialGradient id="logoDotSphere" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#fff9cc" />
+      <stop offset="38%" stop-color="#f5c953" />
+      <stop offset="78%" stop-color="#b5740c" />
+      <stop offset="100%" stop-color="#6c3c03" />
+    </radialGradient>
+    <linearGradient id="logoBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff3a8" />
+      <stop offset="50%" stop-color="#d99f2c" />
+      <stop offset="100%" stop-color="#9d640b" />
+    </linearGradient>
+  </defs>
+
+  <!-- Royal Maroon Backdrop -->
+  <rect x="6" y="6" width="588" height="248" rx="24" fill="url(#logoBg)" stroke="url(#logoBorder)" stroke-width="5" />
+  <rect x="15" y="15" width="570" height="230" rx="18" fill="none" stroke="#e5b346" stroke-width="1.5" stroke-opacity="0.55" />
+
+  <!-- Tilted Royal Crown perched on first K -->
+  <g transform="translate(106, 68) rotate(-28)">
+    <path
+      d="M-50,16 L-55,-20 L-27,0 L0,-33 L27,0 L55,-20 L50,16 Z"
+      fill="url(#logoCrownGrad)"
+      stroke="#5b3103"
+      stroke-width="2.6"
+      stroke-linejoin="round"
+    />
+    <circle cx="-55" cy="-22" r="5.5" fill="url(#logoDotSphere)" stroke="#5b3103" stroke-width="1.8" />
+    <circle cx="0" cy="-36" r="6.5" fill="url(#logoDotSphere)" stroke="#5b3103" stroke-width="1.8" />
+    <circle cx="55" cy="-22" r="5.5" fill="url(#logoDotSphere)" stroke="#5b3103" stroke-width="1.8" />
+    <path
+      d="M-50,18 Q0,11 50,18 L47,28 Q0,21 -47,28 Z"
+      fill="url(#logoCrownGrad)"
+      stroke="#5b3103"
+      stroke-width="2"
+    />
+    <path d="M0,-25 C-5,-12 -6,0 0,12 C6,0 5,-12 0,-25 Z" fill="#fff4b5" opacity="0.55" />
+  </g>
+
+  <!-- Bold Serif K . K . R -->
+  <g>
+    <text x="128" y="160" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="126" fill="url(#logoGoldFill)" stroke="#5b3103" stroke-width="3" paint-order="stroke fill">K</text>
+    <circle cx="250" cy="150" r="12" fill="url(#logoDotSphere)" stroke="#5b3103" stroke-width="2" />
+    <text x="278" y="160" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="126" fill="url(#logoGoldFill)" stroke="#5b3103" stroke-width="3" paint-order="stroke fill">K</text>
+    <circle cx="400" cy="150" r="12" fill="url(#logoDotSphere)" stroke="#5b3103" stroke-width="2" />
+    <text x="428" y="160" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="126" fill="url(#logoGoldFill)" stroke="#5b3103" stroke-width="3" paint-order="stroke fill">R</text>
+  </g>
+
+  <!-- Gold ornamental divider -->
+  <line x1="90" y1="180" x2="278" y2="180" stroke="url(#logoBorder)" stroke-width="2" opacity="0.8" />
+  <polygon points="300,174 307,180 300,186 293,180" fill="#f5cc63" stroke="#6b3b03" stroke-width="1" />
+  <line x1="322" y1="180" x2="510" y2="180" stroke="url(#logoBorder)" stroke-width="2" opacity="0.8" />
+
+  <!-- Store Subtitle -->
+  <text
+    x="300"
+    y="222"
+    text-anchor="middle"
+    font-family="'Noto Sans Tamil', sans-serif"
+    font-weight="800"
+    font-size="30"
+    letter-spacing="1"
+    fill="#fff5d6"
+  >ஸ்ரீ ராமன் கவரிங்</text>
+</svg>

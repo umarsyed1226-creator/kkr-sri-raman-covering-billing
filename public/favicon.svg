@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bgMaroon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6e0813" />
+      <stop offset="55%" stop-color="#4c040b" />
+      <stop offset="100%" stop-color="#2b0105" />
+    </linearGradient>
+    <linearGradient id="goldBorder" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff4b3" />
+      <stop offset="45%" stop-color="#f0c24b" />
+      <stop offset="100%" stop-color="#9e6408" />
+    </linearGradient>
+    <linearGradient id="goldFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff9cf" />
+      <stop offset="30%" stop-color="#f6ce5c" />
+      <stop offset="65%" stop-color="#c98814" />
+      <stop offset="100%" stop-color="#8a5205" />
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded Maroon Badge -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bgMaroon)" stroke="url(#goldBorder)" stroke-width="5" />
+  <rect x="11" y="11" width="106" height="106" rx="22" fill="none" stroke="#e5b346" stroke-width="1.5" stroke-opacity="0.55" />
+
+  <!-- Royal Crown -->
+  <g transform="translate(64, 41)">
+    <path
+      d="M-28,12 L-32,-12 L-15,0 L0,-20 L15,0 L32,-12 L28,12 Z"
+      fill="url(#goldFill)"
+      stroke="#5b3103"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <circle cx="-32" cy="-14" r="3.2" fill="#fff6be" stroke="#5b3103" stroke-width="1.2" />
+    <circle cx="0" cy="-22" r="3.8" fill="#fff6be" stroke="#5b3103" stroke-width="1.2" />
+    <circle cx="32" cy="-14" r="3.2" fill="#fff6be" stroke="#5b3103" stroke-width="1.2" />
+    <path
+      d="M-28,14 Q0,9 28,14 L26,20 Q0,15 -26,20 Z"
+      fill="url(#goldFill)"
+      stroke="#5b3103"
+      stroke-width="1.6"
+    />
+  </g>
+
+  <!-- K.K.R Monogram -->
+  <text
+    x="64"
+    y="97"
+    text-anchor="middle"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-weight="900"
+    font-size="35"
+    letter-spacing="1"
+    fill="url(#goldFill)"
+    stroke="#4a2602"
+    stroke-width="1.5"
+    paint-order="stroke fill"
+  >K.K.R</text>
+
+  <!-- Gold Underline Accent -->
+  <rect x="28" y="104" width="72" height="2.4" rx="1.2" fill="url(#goldBorder)" opacity="0.9" />
+</svg>

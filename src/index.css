@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type="number"] {
+    -moz-appearance: textfield;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-luxury {
+  font-family: "Playfair Display", Georgia, Cambria, serif;
+}
+
+.font-tamil-serif {
+  font-family: "Noto Serif Tamil", "Noto Sans Tamil", serif;
+}
+
+.kkr-gold-text {
+  background: linear-gradient(
+    180deg,
+    #fff4b8 0%,
+    #f2cb5b 28%,
+    #c68a1a 56%,
+    #f6d66d 80%,
+    #9c6309 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 3px rgba(68, 22, 4, 0.35));
+}
+
+/* Double-dark pure black bold styling for receipts & thermal printers */
+.bill-double-dark p,
+.bill-double-dark span,
+.bill-double-dark th,
+.bill-double-dark td {
+  color: #000000 !important;
+  font-weight: 900 !important;
+  -webkit-text-stroke: 0.45px #000000;
+  text-shadow: 0 0 0.35px #000000;
+  paint-order: stroke fill;
+}
+
+/* Dedicated Thermal / Paper Receipt Print Stylesheet */
+.pos-print-only {
+  display: none;
+}
+
+@media print {
+  html,
+  body {
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .pos-print-only {
+    display: block !important;
+    margin: 0 !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-variant-numeric: tabular-nums !important;
+  }
+
+  .pos-print-only .bill-double-dark p,
+  .pos-print-only .bill-double-dark span,
+  .pos-print-only .bill-double-dark th,
+  .pos-print-only .bill-double-dark td {
+    color: #000000 !important;
+    font-weight: 900 !important;
+    -webkit-text-stroke: 0.55px #000000;
+    text-shadow: 0 0 0.4px #000000;
+    paint-order: stroke fill;
+  }
+
+  .pos-print-only table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .pos-print-only tr {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .pos-print-only svg {
+    display: block !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

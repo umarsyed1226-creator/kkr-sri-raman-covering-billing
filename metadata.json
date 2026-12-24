@@ -1,0 +1,6 @@
+{
+  "name": "Ledgerly — Billing & Invoice Generator",
+  "description": "A clean business billing and invoice generator with dynamic line items, real-time tax and discount calculations, multi-size layouts (A4, Letter, A5, Thermal), and instant PDF/print export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
