@@ -1,5 +1,5 @@
 import { BillLanguage, BillPaperSize, CartItem, CompletedBill, DraftRow } from '../types/pos';
-import { toTamilText } from './tamil';
+import { toTamilText, transliterateToTamil } from './tamil';
 
 export const SENDER_PHONE_NUMBER = '97885 95960';
 export const DEMO_WHATSAPP_NUMBER = '8072243142';
@@ -178,8 +178,13 @@ export function localizeText(text: string, language: BillLanguage): string {
   return trimmed;
 }
 
-export function localizeItemName(name: string, _language: BillLanguage): string {
-  return name.trim();
+export function localizeItemName(name: string, language: BillLanguage): string {
+  const trimmed = name.trim();
+  if (!trimmed) return '';
+  if (language === 'ta') {
+    return transliterateToTamil(trimmed);
+  }
+  return trimmed;
 }
 
 export function localizeBillNumber(billNumber: string, language: BillLanguage): string {

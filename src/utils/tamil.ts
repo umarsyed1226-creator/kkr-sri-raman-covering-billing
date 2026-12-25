@@ -561,3 +561,284 @@ export function toTamilText(input: string): string {
   // Convert remaining English word tokens while keeping separators/punctuation intact
   return working.replace(/[A-Za-z]+/g, (word) => transliterateWordToTamil(word));
 }
+
+// Phonetic-only map: English words written directly in Tamil script (NO meaning translation!)
+// e.g. "Chain Medium" -> "செயின் மீடியம்" (NEVER "நடுத்தர")
+const PHONETIC_MAP: Record<string, string> = {
+  // Sizes & modifiers (phonetic, NOT translated)
+  small: 'ஸ்மால்',
+  medium: 'மீடியம்',
+  med: 'மெட்',
+  large: 'லார்ஜ்',
+  big: 'பிக்',
+  mini: 'மினி',
+  full: 'ஃபுல்',
+  half: 'ஹாஃப்',
+  quarter: 'குவார்ட்டர்',
+  long: 'லாங்',
+  short: 'ஷார்ட்',
+  thin: 'தின்',
+  thick: 'திக்',
+  heavy: 'ஹெவி',
+  light: 'லைட்',
+  soft: 'சாஃப்ட்',
+  extra: 'எக்ஸ்ட்ரா',
+  single: 'சிங்கிள்',
+  double: 'டபுள்',
+  triple: 'டிரிபிள்',
+  plain: 'பிளெயின்',
+  special: 'ஸ்பெஷல்',
+  fancy: 'ஃபேன்சி',
+  new: 'நியூ',
+  old: 'ஓல்ட்',
+  model: 'மாடல்',
+  design: 'டிசைன்',
+  size: 'சைஸ்',
+  type: 'டைப்',
+  quality: 'குவாலிட்டி',
+  super: 'சூப்பர்',
+  pure: 'பியூர்',
+  matte: 'மேட்',
+  antique: 'ஆன்டிக்',
+  glossy: 'கிளாஸி',
+  micro: 'மைக்ரோ',
+  forming: 'பார்மிங்',
+  polish: 'பாலிஷ்',
+  one: 'ஒன்',
+  gram: 'கிராம்',
+  grams: 'கிராம்',
+
+  // Colors (phonetic, NOT translated)
+  gold: 'கோல்ட்',
+  golden: 'கோல்டன்',
+  silver: 'சில்வர்',
+  red: 'ரெட்',
+  green: 'கிரீன்',
+  white: 'வைட்',
+  black: 'பிளாக்',
+  blue: 'ப்ளூ',
+  yellow: 'யெல்லோ',
+  pink: 'பிங்க்',
+  maroon: 'மெரூன்',
+  brown: 'பிரவுன்',
+  orange: 'ஆரஞ்சு',
+  purple: 'பர்பிள்',
+  violet: 'வயலட்',
+  rose: 'ரோஸ்',
+  multi: 'மல்டி',
+  color: 'கலர்',
+  colour: 'கலர்',
+  ad: 'ஏடி',
+  cz: 'சிஇஸட்',
+
+  // Jewellery items (phonetic)
+  chain: 'செயின்',
+  chains: 'செயின்ஸ்',
+  covering: 'கவரிங்',
+  haram: 'ஹாரம்',
+  aaram: 'ஆரம்',
+  necklace: 'நெக்லஸ்',
+  choker: 'சோக்கர்',
+  jhumka: 'ஜும்கா',
+  jhumkas: 'ஜும்காஸ்',
+  jimikki: 'ஜிமிக்கி',
+  earring: 'இயர்ரிங்',
+  earrings: 'இயர்ரிங்ஸ்',
+  bangle: 'பேங்கிள்',
+  bangles: 'பேங்கிள்ஸ்',
+  valayal: 'வளையல்',
+  ring: 'ரிங்',
+  rings: 'ரிங்ஸ்',
+  finger: 'பிங்கர்',
+  nose: 'நோஸ்',
+  pin: 'பின்',
+  mukkuthi: 'மூக்குத்தி',
+  anklet: 'ஆங்க்லெட்',
+  kolusu: 'கொலுசு',
+  bracelet: 'பிரேஸ்லெட்',
+  pendant: 'பெண்டன்ட்',
+  locket: 'லாக்கெட்',
+  dollar: 'டாலர்',
+  temple: 'டெம்பிள்',
+  bridal: 'பிரைடல்',
+  lakshmi: 'லக்ஷ்மி',
+  pearl: 'பேர்ல்',
+  pearls: 'பேர்ல்ஸ்',
+  stone: 'ஸ்டோன்',
+  stones: 'ஸ்டோன்ஸ்',
+  diamond: 'டைமண்ட்',
+  ruby: 'ரூபி',
+  emerald: 'எமரால்ட்',
+  kemp: 'கெம்ப்',
+  stud: 'ஸ்டட்',
+  studs: 'ஸ்டட்ஸ்',
+  drop: 'ட்ராப்',
+  drops: 'ட்ராப்ஸ்',
+  oddiyanam: 'ஒட்டியாணம்',
+  hip: 'ஹிப்',
+  belt: 'பெல்ட்',
+  vanki: 'வங்கி',
+  armlet: 'ஆர்ம்லெட்',
+  maang: 'மாங்',
+  tikka: 'டிக்கா',
+  nethichutti: 'நெத்திச்சுட்டி',
+  mugappu: 'முகப்பு',
+  thali: 'தாலி',
+  mangalsutra: 'மங்களசூத்ரா',
+  kodi: 'கொடி',
+  set: 'செட்',
+  sets: 'செட்ஸ்',
+  pair: 'பேர்',
+  pairs: 'பேர்ஸ்',
+  piece: 'பீஸ்',
+  pcs: 'பீஸ்',
+  box: 'பாக்ஸ்',
+  packet: 'பாக்கெட்',
+  pack: 'பேக்',
+  bag: 'பேக்',
+  cover: 'கவர்',
+  clip: 'கிளிப்',
+  hair: 'ஹேர்',
+  band: 'பேண்ட்',
+  bead: 'பீட்',
+  beads: 'பீட்ஸ்',
+  crystal: 'கிரிஸ்டல்',
+  kundan: 'குந்தன்',
+  meena: 'மீனா',
+  kasu: 'காசு',
+  mala: 'மாலா',
+  malai: 'மாலை',
+  ball: 'பால்',
+  balls: 'பால்ஸ்',
+  star: 'ஸ்டார்',
+  flower: 'பிளவர்',
+  leaf: 'லீஃப்',
+  round: 'ரவுண்ட்',
+  square: 'ஸ்கொயர்',
+  flat: 'ஃபிளாட்',
+  cut: 'கட்',
+  cutting: 'கட்டிங்',
+  twist: 'ட்விஸ்ட்',
+  rope: 'ரோப்',
+  snake: 'ஸ்நேக்',
+  wheat: 'வீட்',
+  curb: 'கர்ப்',
+  figaro: 'பிகாரோ',
+  mugapu: 'முகப்பு',
+  saradu: 'சரடு',
+  kappu: 'காப்பு',
+  kada: 'கடா',
+  metti: 'மெட்டி',
+  toe: 'டோ',
+  waist: 'வெய்ஸ்ட்',
+  baby: 'பேபி',
+  kids: 'கிட்ஸ்',
+  ladies: 'லேடீஸ்',
+  gents: 'ஜென்ட்ஸ்',
+  mens: 'மென்ஸ்',
+  women: 'வுமன்',
+  womens: 'வுமன்ஸ்',
+  bridel: 'பிரைடல்',
+  combo: 'காம்போ',
+  free: 'ஃப்ரீ',
+  gift: 'கிஃப்ட்',
+};
+
+function transliteratePhoneticWord(rawWord: string): string {
+  if (!rawWord) return '';
+  if (hasTamilChars(rawWord)) return rawWord;
+  if (!/[a-zA-Z]/.test(rawWord)) return rawWord;
+
+  const lower = rawWord.toLowerCase();
+  if (PHONETIC_MAP[lower]) {
+    return PHONETIC_MAP[lower];
+  }
+
+  let out = '';
+  let i = 0;
+
+  while (i < lower.length) {
+    const ch = lower[i];
+    if (!/[a-z]/.test(ch)) {
+      out += rawWord[i];
+      i += 1;
+      continue;
+    }
+
+    const twoChar = lower.slice(i, i + 2);
+    if (VOWEL_STANDALONE[twoChar]) {
+      out += VOWEL_STANDALONE[twoChar];
+      i += 2;
+      continue;
+    }
+    if (VOWEL_STANDALONE[ch]) {
+      out += VOWEL_STANDALONE[ch];
+      i += 1;
+      continue;
+    }
+
+    let matchedCons: string | null = null;
+    let consLen = 0;
+    for (const [latin, tamil] of CONSONANT_MAP) {
+      if (lower.startsWith(latin, i)) {
+        if (latin === 'c' && /[eiy]/.test(lower[i + 1] || '')) {
+          matchedCons = 'ச';
+        } else if (latin === 'n' && i === 0) {
+          matchedCons = 'ந';
+        } else if (latin === 's' && i > 0) {
+          matchedCons = 'ஸ';
+        } else {
+          matchedCons = tamil;
+        }
+        consLen = latin.length;
+        break;
+      }
+    }
+
+    if (!matchedCons) {
+      out += rawWord[i];
+      i += 1;
+      continue;
+    }
+
+    i += consLen;
+
+    if (matchedCons.endsWith(PULLI)) {
+      out += matchedCons;
+      continue;
+    }
+
+    const nextTwo = lower.slice(i, i + 2);
+    const nextOne = lower[i] || '';
+
+    if (VOWEL_SIGN[nextTwo] !== undefined && nextTwo.length === 2) {
+      out += matchedCons + VOWEL_SIGN[nextTwo];
+      i += 2;
+    } else if (VOWEL_SIGN[nextOne] !== undefined && nextOne.length === 1) {
+      if (nextOne === 'e' && i === lower.length - 1 && lower.length > 2) {
+        out += matchedCons + PULLI;
+        i += 1;
+      } else {
+        out += matchedCons + VOWEL_SIGN[nextOne];
+        i += 1;
+      }
+    } else {
+      out += matchedCons + PULLI;
+    }
+  }
+
+  return out;
+}
+
+/**
+ * Phonetic-only English -> Tamil script transliteration for item names.
+ * Never translates words by meaning (e.g. "Chain Medium" -> "செயின் மீடியம்").
+ */
+export function transliterateToTamil(input: string): string {
+  const trimmed = input.trim();
+  if (!trimmed) return '';
+  if (hasTamilChars(trimmed) && !/[a-zA-Z]/.test(trimmed)) {
+    return trimmed;
+  }
+  return trimmed.replace(/[A-Za-z]+/g, (word) => transliteratePhoneticWord(word));
+}
