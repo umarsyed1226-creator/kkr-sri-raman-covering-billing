@@ -178,8 +178,8 @@ export function localizeText(text: string, language: BillLanguage): string {
   return trimmed;
 }
 
-export function localizeItemName(name: string, language: BillLanguage): string {
-  return localizeText(name, language);
+export function localizeItemName(name: string, _language: BillLanguage): string {
+  return name.trim();
 }
 
 export function localizeBillNumber(billNumber: string, language: BillLanguage): string {
