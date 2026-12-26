@@ -2,7 +2,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Check,
   ChevronDown,
+  Layers,
   Minus,
+  PackagePlus,
   Phone,
   Plus,
   Printer,
@@ -20,9 +22,14 @@ import {
   calculateRowTotal,
   formatINR,
   formatNumber,
+  loadJewelleryCatalog,
+  loadRawMaterialCatalog,
   parsePositiveNumber,
   roundMoney,
+  saveJewelleryCatalog,
+  saveRawMaterialCatalog,
 } from '../utils/pos';
+import { AddProductModal, CatalogMode } from './AddProductModal';
 import { GoldDiamondIcon } from './KkrBrandMarks';
 import { WhatsAppIcon } from './WhatsAppIcon';
 
@@ -69,6 +76,50 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
 }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [openDropdownRowId, setOpenDropdownRowId] = useState<string | null>(null);
+  const [catalogMode, setCatalogMode] = useState<CatalogMode>('jewellery');
+  const [jewelleryItems, setJewelleryItems] = useState<string[]>(() => loadJewelleryCatalog());
+  const [rawMaterialItems, setRawMaterialItems] = useState<string[]>(() => loadRawMaterialCatalog());
+  const [addModalOpen, setAddModalOpen] = useState(false);
+
+  const activeCatalog = catalogMode === 'raw' ? rawMaterialItems : jewelleryItems;
+
+  const handleAddCatalogItem = (mode: CatalogMode, name: string) => {
+    if (mode === 'raw') {
+      setRawMaterialItems((prev) => {
+        const next = [...prev, name];
+        saveRawMaterialCatalog(next);
+        return next;
+      });
+    } else {
+      setJewelleryItems((prev) => {
+        const next = [...prev, name];
+        saveJewelleryCatalog(next);
+        return next;
+      });
+    }
+  };
+
+  const handleRemoveCatalogItem = (mode: CatalogMode, index: number) => {
+    if (mode === 'raw') {
+      setRawMaterialItems((prev) => {
+        const next = prev.filter((_, i) => i !== index);
+        saveRawMaterialCatalog(next);
+        return next;
+      });
+    } else {
+      setJewelleryItems((prev) => {
+        const next = prev.filter((_, i) => i !== index);
+        saveJewelleryCatalog(next);
+        return next;
+      });
+    }
+  };
+
+  const handleResetJewellery = () => {
+    const defaults = [...JEWELLERY_ITEM_PRESETS];
+    setJewelleryItems(defaults);
+    saveJewelleryCatalog(defaults);
+  };
 
   const nameRefs = useRef<Record<string, HTMLInputElement | null>>({});
   const priceRefs = useRef<Record<string, HTMLInputElement | null>>({});
@@ -156,19 +207,46 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
             </select>
             <ChevronDown className="pointer-events-none absolute right-2.5 h-4 w-4 text-black" />
           </div>
+          {/* Raw Material Mode Toggle Button */}
+          <button
+            type="button"
+            onClick={() =>
+              setCatalogMode((prev) => (prev === 'raw' ? 'jewellery' : 'raw'))
+            }
+            aria-pressed={catalogMode === 'raw'}
+            className={`inline-flex h-10 items-center gap-1.5 rounded-xl border-2 px-3.5 text-xs font-bold shadow-xs transition-all sm:text-sm whitespace-nowrap shrink-0 ${
+              catalogMode === 'raw'
+                ? 'border-black bg-gradient-to-b from-[#ff5757] to-[#dc2626] text-black'
+                : 'border-red-400 bg-[#fff5e1] text-black hover:bg-red-50'
+            }`}
+          >
+            <Layers className="h-4 w-4 text-black" />
+            <span>{catalogMode === 'raw' ? 'Raw Material ✓' : 'Raw Material'}</span>
+          </button>
         </div>
 
-        {/* Search Item Input */}
-        <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-black" />
-          <input
-            type="text"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search Item..."
-            aria-label="Search item in current bill"
-            className="h-10 w-full rounded-lg border border-black bg-white pl-10 pr-3 text-sm font-medium text-black placeholder:text-black/60 shadow-xs focus:border-[#dc2626] focus:outline-none focus:ring-2 focus:ring-[#dc2626]/20"
-          />
+        {/* Search Item Input + Add Product Button */}
+        <div className="flex w-full items-center gap-2 sm:w-auto">
+          <div className="relative flex-1 sm:w-64">
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-black" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
+              placeholder="Search Item..."
+              aria-label="Search item in current bill"
+              className="h-10 w-full rounded-lg border border-black bg-white pl-10 pr-3 text-sm font-medium text-black placeholder:text-black/60 shadow-xs focus:border-[#dc2626] focus:outline-none focus:ring-2 focus:ring-[#dc2626]/20"
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => setAddModalOpen(true)}
+            className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-xl border border-[#b91c1c] bg-gradient-to-b from-[#ff5757] to-[#dc2626] px-3.5 text-xs font-bold text-black shadow-xs transition-all hover:from-[#ff6b6b] hover:to-[#ef4444] sm:text-sm whitespace-nowrap"
+          >
+            <PackagePlus className="h-4 w-4 text-black" />
+            <span>Add</span>
+          </button>
         </div>
       </div>
 
@@ -214,13 +292,13 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                       </span>
                     </div>
 
-                    {/* Item Name Input with Optional Jewellery Preset Dropdown */}
+                    {/* Item Name Input with Searchable Jewellery / Raw Material Dropdown + Free Type */}
                     <div className="relative sm:px-3 sm:py-2.5">
                       <label
                         htmlFor={`row-name-${row.id}`}
                         className="mb-1 block text-xs font-bold text-black sm:sr-only"
                       >
-                        Item Name
+                        {catalogMode === 'raw' ? 'Raw Material' : 'Item Name'}
                       </label>
                       <div className="relative flex items-center">
                         <input
@@ -231,10 +309,23 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                           type="text"
                           autoComplete="off"
                           value={row.name}
-                          onChange={(e) => onUpdateRow(row.id, 'name', e.target.value)}
+                          onFocus={() => setOpenDropdownRowId(row.id)}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setOpenDropdownRowId(row.id);
+                          }}
+                          onChange={(e) => {
+                            onUpdateRow(row.id, 'name', e.target.value);
+                            setOpenDropdownRowId(row.id);
+                          }}
                           onKeyDown={(e) => {
+                            if (e.key === 'Escape') {
+                              setOpenDropdownRowId(null);
+                              return;
+                            }
                             if (e.key === 'Enter') {
                               e.preventDefault();
+                              setOpenDropdownRowId(null);
                               if (!row.name.trim() && itemCount > 0) {
                                 onGenerateBillOk();
                                 return;
@@ -243,7 +334,11 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                               qtyRefs.current[row.id]?.select();
                             }
                           }}
-                          placeholder="Select Item or Type..."
+                          placeholder={
+                            catalogMode === 'raw'
+                              ? 'Select Raw Material or Type...'
+                              : 'Select Item or Type...'
+                          }
                           className="h-10 w-full rounded-lg border-2 border-black bg-white pl-3 pr-9 text-sm font-semibold text-black placeholder:text-black/55 focus:border-[#dc2626] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#dc2626]/20"
                         />
                         <button
@@ -253,7 +348,11 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                             e.stopPropagation();
                             setOpenDropdownRowId(isDropdownOpen ? null : row.id);
                           }}
-                          aria-label="Choose jewellery item preset"
+                          aria-label={
+                            catalogMode === 'raw'
+                              ? 'Choose raw material item'
+                              : 'Choose jewellery item preset'
+                          }
                           className="absolute right-1 inline-flex h-8 w-8 items-center justify-center rounded-md text-black transition-colors hover:bg-red-50"
                         >
                           <ChevronDown
@@ -264,28 +363,90 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                         </button>
                       </div>
 
-                      {isDropdownOpen && (
-                        <div
-                          onClick={(e) => e.stopPropagation()}
-                          className="absolute left-0 right-0 top-full z-40 mt-1 max-h-56 overflow-y-auto rounded-lg border border-black bg-white py-1 shadow-xl sm:left-3 sm:right-3"
-                        >
-                          {JEWELLERY_ITEM_PRESETS.map((preset) => (
-                            <button
-                              key={preset}
-                              type="button"
-                              onClick={() => {
-                                onUpdateRow(row.id, 'name', preset);
-                                setOpenDropdownRowId(null);
-                                qtyRefs.current[row.id]?.focus();
-                                qtyRefs.current[row.id]?.select();
-                              }}
-                              className="block w-full px-3.5 py-2 text-left text-xs font-semibold text-black transition-colors hover:bg-red-50"
-                            >
-                              {preset}
-                            </button>
-                          ))}
-                        </div>
-                      )}
+                      {isDropdownOpen && (() => {
+                        const query = row.name.trim().toLowerCase();
+                        const filteredPresets = query
+                          ? activeCatalog.filter((preset) =>
+                              preset.toLowerCase().includes(query)
+                            )
+                          : activeCatalog;
+                        const exactMatch = query
+                          ? activeCatalog.some(
+                              (preset) => preset.trim().toLowerCase() === query
+                            )
+                          : false;
+
+                        return (
+                          <div
+                            onClick={(e) => e.stopPropagation()}
+                            className="absolute left-0 right-0 top-full z-40 mt-1 max-h-60 overflow-y-auto rounded-lg border-2 border-black bg-white py-1 shadow-xl sm:left-3 sm:right-3"
+                          >
+                            <div className="flex items-center justify-between border-b border-black/10 bg-[#fff4dd] px-3 py-1.5 text-[10px] font-bold tracking-wide text-black uppercase">
+                              <span>
+                                {catalogMode === 'raw'
+                                  ? 'Raw Material Items'
+                                  : 'Jewellery Items'}{' '}
+                                ({filteredPresets.length})
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setOpenDropdownRowId(null);
+                                  setAddModalOpen(true);
+                                }}
+                                className="text-[10px] font-bold text-[#dc2626] underline"
+                              >
+                                + Manage
+                              </button>
+                            </div>
+
+                            {filteredPresets.map((preset) => (
+                              <button
+                                key={preset}
+                                type="button"
+                                onClick={() => {
+                                  onUpdateRow(row.id, 'name', preset);
+                                  setOpenDropdownRowId(null);
+                                  qtyRefs.current[row.id]?.focus();
+                                  qtyRefs.current[row.id]?.select();
+                                }}
+                                className="block w-full px-3.5 py-2 text-left text-xs font-semibold text-black transition-colors hover:bg-red-50"
+                              >
+                                {preset}
+                              </button>
+                            ))}
+
+                            {filteredPresets.length === 0 && (
+                              <div className="px-3.5 py-2.5 text-xs font-medium text-black/70">
+                                {query
+                                  ? `No saved match for "${row.name.trim()}" — you can keep typing it directly.`
+                                  : catalogMode === 'raw'
+                                    ? 'No raw material items added yet. Click "+ Manage" or "Add" to add.'
+                                    : 'No items saved yet.'}
+                              </div>
+                            )}
+
+                            {query && !exactMatch && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  handleAddCatalogItem(catalogMode, row.name.trim());
+                                  setOpenDropdownRowId(null);
+                                  qtyRefs.current[row.id]?.focus();
+                                  qtyRefs.current[row.id]?.select();
+                                }}
+                                className="flex w-full items-center gap-1.5 border-t border-black/15 bg-red-50/70 px-3.5 py-2 text-left text-xs font-bold text-black transition-colors hover:bg-red-100"
+                              >
+                                <PackagePlus className="h-3.5 w-3.5 shrink-0 text-black" />
+                                <span className="truncate">
+                                  Save &ldquo;{row.name.trim()}&rdquo; to{' '}
+                                  {catalogMode === 'raw' ? 'Raw Material' : 'Items'}
+                                </span>
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })()}
                     </div>
 
                     {/* Qty + Price */}
@@ -542,6 +703,18 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Add / Manage Jewellery & Raw Material Items Modal */}
+      <AddProductModal
+        open={addModalOpen}
+        initialMode={catalogMode}
+        jewelleryItems={jewelleryItems}
+        rawMaterialItems={rawMaterialItems}
+        onAddItem={handleAddCatalogItem}
+        onRemoveItem={handleRemoveCatalogItem}
+        onResetJewellery={handleResetJewellery}
+        onClose={() => setAddModalOpen(false)}
+      />
     </section>
   );
 };

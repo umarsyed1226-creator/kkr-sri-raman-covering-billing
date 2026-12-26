@@ -17,21 +17,79 @@ export const STORE_PHONES_LIST = '97885 95960 | 94434 97797 | 87787 46964';
 export const DEFAULT_GST_RATE = 0;
 
 export const JEWELLERY_ITEM_PRESETS: string[] = [
-  'Gold Covering Haram',
-  'Lakshmi Temple Necklace',
-  'Jhumka Earrings',
-  'Bridal Choker Set',
-  'Covering Bangles (Pair)',
-  'Fancy Chain',
-  'Oddiyanam (Hip Belt)',
-  'Vanki (Armlet)',
-  'Maang Tikka (Nethichutti)',
-  'Anklet (Kolusu)',
-  'Nose Pin (Mukkuthi)',
-  'Finger Ring',
-  'Aaram Set',
-  'Stone Stud Earrings',
+  '"24"( RP)CHAIN',
+  '"30"(RP)CHAIN',
+  '"18"(RP) Baby CHAIN',
+  '"24"(RP)MOP CHAIN',
+  '"24"(RP) FANCY CHAIN',
+  '"24"FORMING CHAIN',
+  '"30"FORMING CHAIN',
+  '"18"FORMING Baby CHAIN',
+  '"24"FORMING MOP CHAIN',
+  'Combo set',
+  'Necklace',
+  'Aaram',
+  'Forming Necklace',
+  'Forming combo set',
+  'Forming Aaram',
+  'Forming tops',
+  'Forming jimikki',
+  '"24"CHAIN IMPON',
+  '"18"CHAIN IMPON',
+  '"30"CHAIN IMPON',
+  'COVERING BANGLES',
+  'FARMING BANGLES',
+  'ANTIQUE BANGLES',
 ];
+
+export const RAW_MATERIAL_PRESETS: string[] = [];
+
+const CUSTOM_JEWELLERY_KEY = 'kkr_jewellery_catalog_v2';
+const CUSTOM_RAW_MATERIALS_KEY = 'kkr_raw_materials_catalog_v1';
+
+export function loadJewelleryCatalog(): string[] {
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_JEWELLERY_KEY);
+    if (!raw) return [...JEWELLERY_ITEM_PRESETS];
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.every((item) => typeof item === 'string')) {
+      return parsed;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return [...JEWELLERY_ITEM_PRESETS];
+}
+
+export function saveJewelleryCatalog(items: string[]): void {
+  try {
+    window.localStorage.setItem(CUSTOM_JEWELLERY_KEY, JSON.stringify(items));
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function loadRawMaterialCatalog(): string[] {
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_RAW_MATERIALS_KEY);
+    if (!raw) return [...RAW_MATERIAL_PRESETS];
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed) && parsed.every((item) => typeof item === 'string')) {
+      return parsed;
+    }
+  } catch {
+    // Ignore storage errors
+  }
+  return [...RAW_MATERIAL_PRESETS];
+}
+
+export function saveRawMaterialCatalog(items: string[]): void {
+  try {
+    window.localStorage.setItem(CUSTOM_RAW_MATERIALS_KEY, JSON.stringify(items));
+  } catch {
+    // Ignore storage errors
+  }
+}
 
 export interface BillPaperSizeConfig {
   value: BillPaperSize;

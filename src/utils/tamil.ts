@@ -833,11 +833,13 @@ function transliteratePhoneticWord(rawWord: string): string {
 /**
  * Phonetic-only English -> Tamil script transliteration for item names.
  * Never translates words by meaning (e.g. "Chain Medium" -> "செயின் மீடியம்").
+ * Preserves any text that already contains Tamil characters completely untouched
+ * (so Tamil or mixed Tamil+English names like "குண்டு M" never get altered).
  */
 export function transliterateToTamil(input: string): string {
   const trimmed = input.trim();
   if (!trimmed) return '';
-  if (hasTamilChars(trimmed) && !/[a-zA-Z]/.test(trimmed)) {
+  if (hasTamilChars(trimmed)) {
     return trimmed;
   }
   return trimmed.replace(/[A-Za-z]+/g, (word) => transliteratePhoneticWord(word));
