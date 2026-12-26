@@ -152,7 +152,7 @@ export const BillHistoryDrawer: React.FC<BillHistoryDrawerProps> = ({
                         onClearAll();
                         setConfirmingClear(false);
                       }}
-                      className="h-12 rounded-xl bg-rose-600 px-4 text-sm font-semibold text-white transition-colors hover:bg-rose-700 whitespace-nowrap shrink-0"
+                      className="h-12 rounded-xl border border-[#b91c1c] bg-gradient-to-b from-[#ff5757] to-[#dc2626] px-4 text-sm font-bold text-black transition-all hover:from-[#ff6b6b] hover:to-[#ef4444] whitespace-nowrap shrink-0"
                     >
                       Confirm Clear
                     </button>

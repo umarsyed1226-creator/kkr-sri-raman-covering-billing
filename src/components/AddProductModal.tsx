@@ -92,7 +92,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 Add / Manage Items
               </h2>
               <p className="text-[11px] font-semibold text-black/80">
-                Add new Jewellery or Raw Material products to dropdown
+                Add new Covering or Raw Material products to dropdown
               </p>
             </div>
           </div>
@@ -120,7 +120,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
                 : 'border-red-300 bg-white text-black hover:bg-red-50'
             }`}
           >
-            Jewellery Items ({jewelleryItems.length})
+            Covering ({jewelleryItems.length})
           </button>
           <button
             type="button"
@@ -146,7 +146,7 @@ export const AddProductModal: React.FC<AddProductModalProps> = ({
           >
             {mode === 'raw'
               ? 'New Raw Material Name (English or Tamil)'
-              : 'New Jewellery Item Name (English or Tamil)'}
+              : 'New Covering Item Name (English or Tamil)'}
           </label>
           <div className="flex gap-2">
             <input

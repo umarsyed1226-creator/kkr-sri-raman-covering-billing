@@ -254,22 +254,35 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
             </select>
             <ChevronDown className="pointer-events-none absolute right-2.5 h-4 w-4 text-black" />
           </div>
-          {/* Raw Material Mode Toggle Button */}
-          <button
-            type="button"
-            onClick={() =>
-              setCatalogMode((prev) => (prev === 'raw' ? 'jewellery' : 'raw'))
-            }
-            aria-pressed={catalogMode === 'raw'}
-            className={`inline-flex h-10 items-center gap-1.5 rounded-xl border-2 px-3.5 text-xs font-bold shadow-xs transition-all sm:text-sm whitespace-nowrap shrink-0 ${
-              catalogMode === 'raw'
-                ? 'border-black bg-gradient-to-b from-[#ff5757] to-[#dc2626] text-black'
-                : 'border-red-400 bg-[#fff5e1] text-black hover:bg-red-50'
-            }`}
-          >
-            <Layers className="h-4 w-4 text-black" />
-            <span>{catalogMode === 'raw' ? 'Raw Material ✓' : 'Raw Material'}</span>
-          </button>
+          {/* Separate Covering & Raw Material Mode Buttons */}
+          <div className="inline-flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCatalogMode('jewellery')}
+              aria-pressed={catalogMode === 'jewellery'}
+              className={`inline-flex h-10 items-center gap-1.5 rounded-xl border-2 px-3.5 text-xs font-bold shadow-xs transition-all sm:text-sm whitespace-nowrap shrink-0 ${
+                catalogMode === 'jewellery'
+                  ? 'border-black bg-gradient-to-b from-[#ff5757] to-[#dc2626] text-black'
+                  : 'border-red-400 bg-[#fff5e1] text-black hover:bg-red-50'
+              }`}
+            >
+              <span>Covering</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCatalogMode('raw')}
+              aria-pressed={catalogMode === 'raw'}
+              className={`inline-flex h-10 items-center gap-1.5 rounded-xl border-2 px-3.5 text-xs font-bold shadow-xs transition-all sm:text-sm whitespace-nowrap shrink-0 ${
+                catalogMode === 'raw'
+                  ? 'border-black bg-gradient-to-b from-[#ff5757] to-[#dc2626] text-black'
+                  : 'border-red-400 bg-[#fff5e1] text-black hover:bg-red-50'
+              }`}
+            >
+              <Layers className="h-4 w-4 text-black" />
+              <span>Raw Material</span>
+            </button>
+          </div>
         </div>
 
         {/* Search Item Input + Add Product Button */}
@@ -384,7 +397,7 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                           placeholder={
                             catalogMode === 'raw'
                               ? 'Select Raw Material or Type...'
-                              : 'Select Item or Type...'
+                              : 'Select Covering Item or Type...'
                           }
                           className="h-10 w-full rounded-lg border-2 border-black bg-white pl-3 pr-9 text-sm font-semibold text-black placeholder:text-black/55 focus:border-[#dc2626] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#dc2626]/20"
                         />
@@ -398,7 +411,7 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                           aria-label={
                             catalogMode === 'raw'
                               ? 'Choose raw material item'
-                              : 'Choose jewellery item preset'
+                              : 'Choose covering item'
                           }
                           className="absolute right-1 inline-flex h-8 w-8 items-center justify-center rounded-md text-black transition-colors hover:bg-red-50"
                         >
@@ -432,7 +445,7 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                               <span>
                                 {catalogMode === 'raw'
                                   ? 'Raw Material Items'
-                                  : 'Jewellery Items'}{' '}
+                                  : 'Covering Items'}{' '}
                                 ({filteredPresets.length})
                               </span>
                               <button
@@ -487,7 +500,7 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
                                 <PackagePlus className="h-3.5 w-3.5 shrink-0 text-black" />
                                 <span className="truncate">
                                   Save &ldquo;{row.name.trim()}&rdquo; to{' '}
-                                  {catalogMode === 'raw' ? 'Raw Material' : 'Items'}
+                                  {catalogMode === 'raw' ? 'Raw Material' : 'Covering'}
                                 </span>
                               </button>
                             )}

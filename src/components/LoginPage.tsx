@@ -448,8 +448,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
           {/* Ornamental Maroon Banner */}
           <div className="relative mt-2 flex items-center justify-center">
-            <div className="rounded-full border-2 border-[#e0aa3a] bg-gradient-to-b from-[#dc2626] to-[#991b1b] px-5 py-1 shadow-[0_6px_14px_rgba(153,27,27,0.35)] sm:px-8 sm:py-1.5">
-              <p className="font-tamil-serif text-xs font-semibold tracking-wide text-[#fff7e2] sm:text-sm lg:text-base whitespace-nowrap">
+            <div className="rounded-full border-2 border-[#e0aa3a] bg-gradient-to-b from-[#ff5757] to-[#dc2626] px-5 py-1 shadow-[0_6px_14px_rgba(220,38,38,0.35)] sm:px-8 sm:py-1.5">
+              <p className="font-tamil-serif text-xs font-extrabold tracking-wide text-black sm:text-sm lg:text-base whitespace-nowrap">
                 மொத்தம் மற்றும் சில்லரை விற்பனை
               </p>
             </div>
@@ -553,9 +553,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           <div className="relative rounded-[18px] border border-[#d69f38]/55 bg-[#fffbf2] px-6 pb-7 pt-12 sm:px-8 sm:pb-8 sm:pt-14">
             {/* Overlapping Maroon & Gold Ribbon "Login" Header */}
             <div className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2">
-              <div className="flex items-center gap-3 rounded-full border-2 border-[#f0c65f] bg-gradient-to-b from-[#dc2626] to-[#991b1b] px-8 py-2.5 shadow-[0_10px_24px_rgba(127,29,29,0.45)] sm:px-10">
-                <Lock className="h-6 w-6 shrink-0 text-[#f5cc63]" />
-                <span className="font-luxury text-2xl font-bold tracking-wide text-white sm:text-[28px]">
+              <div className="flex items-center gap-3 rounded-full border-2 border-[#f0c65f] bg-gradient-to-b from-[#ff5757] to-[#dc2626] px-8 py-2.5 shadow-[0_10px_24px_rgba(185,28,28,0.45)] sm:px-10">
+                <Lock className="h-6 w-6 shrink-0 text-black" />
+                <span className="font-luxury text-2xl font-bold tracking-wide text-black sm:text-[28px]">
                   {needsSetup ? 'Setup' : 'Login'}
                 </span>
               </div>
