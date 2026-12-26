@@ -83,17 +83,59 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
 
   const activeCatalog = catalogMode === 'raw' ? rawMaterialItems : jewelleryItems;
 
+  // Load latest catalog from Google Sheets (via /api/catalog) if configured
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      try {
+        const res = await fetch('/api/catalog');
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          configured?: boolean;
+          jewellery?: string[] | null;
+          rawMaterials?: string[] | null;
+        };
+        if (cancelled || !data.configured) return;
+        if (Array.isArray(data.jewellery) && data.jewellery.length > 0) {
+          setJewelleryItems(data.jewellery);
+          saveJewelleryCatalog(data.jewellery);
+        }
+        if (Array.isArray(data.rawMaterials)) {
+          setRawMaterialItems(data.rawMaterials);
+          saveRawMaterialCatalog(data.rawMaterials);
+        }
+      } catch {
+        // Offline / local fallback already loaded from localStorage
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const syncCatalogToSheet = (payload: Record<string, unknown>) => {
+    void fetch('/api/catalog', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    }).catch(() => {
+      // Saved locally in localStorage; ignore transient network failure
+    });
+  };
+
   const handleAddCatalogItem = (mode: CatalogMode, name: string) => {
     if (mode === 'raw') {
       setRawMaterialItems((prev) => {
         const next = [...prev, name];
         saveRawMaterialCatalog(next);
+        syncCatalogToSheet({ action: 'add', category: 'raw', name, rawMaterials: next });
         return next;
       });
     } else {
       setJewelleryItems((prev) => {
         const next = [...prev, name];
         saveJewelleryCatalog(next);
+        syncCatalogToSheet({ action: 'add', category: 'jewellery', name, jewellery: next });
         return next;
       });
     }
@@ -102,14 +144,18 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
   const handleRemoveCatalogItem = (mode: CatalogMode, index: number) => {
     if (mode === 'raw') {
       setRawMaterialItems((prev) => {
+        const removed = prev[index];
         const next = prev.filter((_, i) => i !== index);
         saveRawMaterialCatalog(next);
+        syncCatalogToSheet({ action: 'remove', category: 'raw', name: removed, rawMaterials: next });
         return next;
       });
     } else {
       setJewelleryItems((prev) => {
+        const removed = prev[index];
         const next = prev.filter((_, i) => i !== index);
         saveJewelleryCatalog(next);
+        syncCatalogToSheet({ action: 'remove', category: 'jewellery', name: removed, jewellery: next });
         return next;
       });
     }
@@ -119,6 +165,7 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
     const defaults = [...JEWELLERY_ITEM_PRESETS];
     setJewelleryItems(defaults);
     saveJewelleryCatalog(defaults);
+    syncCatalogToSheet({ action: 'sync', category: 'jewellery', jewellery: defaults });
   };
 
   const nameRefs = useRef<Record<string, HTMLInputElement | null>>({});
