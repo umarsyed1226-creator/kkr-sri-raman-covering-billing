@@ -201,6 +201,13 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
     (r) => r.name.trim() !== '' && parsePositiveNumber(r.price) > 0 && parsePositiveNumber(r.qty) > 0
   ).length;
 
+  const totalQty = rows.reduce((sum, r) => {
+    if (r.name.trim() !== '' && parsePositiveNumber(r.price) > 0 && parsePositiveNumber(r.qty) > 0) {
+      return sum + parsePositiveNumber(r.qty);
+    }
+    return sum;
+  }, 0);
+
   const visibleRows = useMemo(() => {
     const q = searchTerm.trim().toLowerCase();
     if (!q) return rows;
@@ -699,6 +706,11 @@ export const FastEntryPanel: React.FC<FastEntryPanelProps> = ({
             <div className="flex items-center justify-between gap-2 text-black">
               <span className="font-bold">Items</span>
               <span className="font-mono font-bold tabular-nums">: {itemCount}</span>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 text-black">
+              <span className="font-bold">Total Qty</span>
+              <span className="font-mono font-bold tabular-nums">: {totalQty}</span>
             </div>
 
             <div className="flex items-center justify-between gap-2 text-black">

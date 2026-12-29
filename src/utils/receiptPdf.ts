@@ -383,12 +383,26 @@ export async function generateReceiptPdfFile(
       const totalTopY = y;
       const totalMidY = totalTopY + totalRowH / 2;
       const grandParts = splitRupeesPaise(bill.grandTotal);
+      const a5TotalQty = bill.items.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
 
       if (!measureOnly) {
         ctx.textBaseline = 'middle';
-        ctx.font = `900 24px ${FONT_TEXT}`;
+        ctx.font = `900 18px ${FONT_TEXT}`;
         ctx.textAlign = 'right';
-        drawDarkText(lang === 'ta' ? 'மொத்தம்' : 'TOTAL', colX[4] - 18, totalMidY, 1.4);
+        drawDarkText(
+          (lang === 'ta' ? 'மொத்த அளவு' : 'TOTAL QTY').toUpperCase(),
+          colX[2] - 12,
+          totalMidY,
+          1.1
+        );
+
+        ctx.font = `900 22px ${FONT_MONO}`;
+        ctx.textAlign = 'center';
+        drawDarkText(formatQty(a5TotalQty), colCenter(2), totalMidY, 1.3);
+
+        ctx.font = `900 20px ${FONT_TEXT}`;
+        ctx.textAlign = 'right';
+        drawDarkText(lang === 'ta' ? 'மொத்தம்' : 'TOTAL', colX[4] - 10, totalMidY, 1.2);
 
         ctx.font = `900 24px ${FONT_MONO}`;
         drawDarkText(grandParts.rupees, colX[5] - 10, totalMidY, 1.5);
@@ -429,10 +443,10 @@ export async function generateReceiptPdfFile(
         ctx.lineTo(rightX, totalTopY);
         ctx.stroke();
 
-        // Vertical column lines
+        // Vertical column lines (extend QTY & RATE dividers down through TOTAL row)
         ctx.lineWidth = 2.2;
         for (let c = 1; c < colX.length - 1; c++) {
-          const endY = c <= 3 ? totalTopY : tableBottomY;
+          const endY = c === 1 ? totalTopY : tableBottomY;
           ctx.beginPath();
           ctx.moveTo(colX[c], tableTopY);
           ctx.lineTo(colX[c], endY);
@@ -493,6 +507,27 @@ export async function generateReceiptPdfFile(
     });
 
     y += 14;
+
+    if (!measureOnly) {
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(marginX, y);
+      ctx.lineTo(rightX, y);
+      ctx.stroke();
+    }
+    y += 14;
+
+    const totalQtySum = bill.items.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+    if (!measureOnly) {
+      ctx.font = `900 24px ${FONT_TEXT}`;
+      ctx.textAlign = 'left';
+      drawDarkText(copy.totalQty.toUpperCase(), marginX, y, 1.4);
+      ctx.font = `900 25px ${FONT_MONO}`;
+      ctx.textAlign = 'right';
+      drawDarkText(formatQty(totalQtySum), rightX, y, 1.5);
+    }
+    y += 42;
 
     if (!measureOnly) {
       ctx.strokeStyle = '#000000';

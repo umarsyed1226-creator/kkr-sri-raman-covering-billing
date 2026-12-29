@@ -460,7 +460,9 @@ export function buildWhatsAppBillMessage(bill: CompletedBill): string {
     );
   });
 
+  const totalQty = bill.items.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
   lines.push('------------------------');
+  lines.push(`*${copy.totalQty}: ${formatQty(totalQty)}*`);
   lines.push(`*${copy.grandTotal}: ${formatINR(bill.grandTotal)}*`);
   lines.push('------------------------');
   lines.push(copy.thankYou);

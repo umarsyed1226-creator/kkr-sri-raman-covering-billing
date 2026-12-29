@@ -74,6 +74,7 @@ export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({
   const isA5 = paperSize === 'a5';
   const a5RowCount = Math.max(17, items.length);
   const a5GrandTotalParts = splitRupeesPaise(resolvedGrandTotal);
+  const totalQty = items.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
 
   const previewWidthClass =
     paperSize === '58mm'
@@ -321,9 +322,15 @@ export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({
               }`}
             >
               <td
-                colSpan={4}
-                className="border-r-[1.5px] border-solid border-black px-3 py-1 text-right align-middle font-black tracking-wide"
+                colSpan={2}
+                className="border-r-[1.5px] border-solid border-black px-2 py-1 text-right align-middle font-black tracking-wide"
               >
+                {isTamil ? 'மொத்த அளவு' : 'TOTAL QTY'}
+              </td>
+              <td className="border-r-[1.5px] border-solid border-black px-1 py-1 text-center align-middle font-black tabular-nums">
+                {formatQty(totalQty)}
+              </td>
+              <td className="border-r-[1.5px] border-solid border-black px-1.5 py-1 text-right align-middle font-black tracking-wide">
                 {isTamil ? 'மொத்தம்' : 'TOTAL'}
               </td>
               <td className="border-r-[1.5px] border-solid border-black px-1.5 py-1 text-right align-middle font-black tabular-nums">
@@ -383,8 +390,12 @@ export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({
             </tbody>
           </table>
 
-          {/* Grand Total */}
+          {/* Total Qty & Grand Total */}
           <div className="mt-3 uppercase text-black">
+            <div className={`flex items-baseline justify-between gap-2 border-t-[3px] border-solid border-black py-1.5 font-black text-black ${metaSizeClass}`}>
+              <span>{copy.totalQty}</span>
+              <span className="font-black tabular-nums">{formatQty(totalQty)}</span>
+            </div>
             <div className={`flex items-baseline justify-between gap-2 border-y-[3px] border-solid border-black py-2 font-black text-black ${grandTotalSizeClass}`}>
               <span>{copy.grandTotal}</span>
               <span className="font-black tabular-nums">{formatINR(resolvedGrandTotal)}</span>
