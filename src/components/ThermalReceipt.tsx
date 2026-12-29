@@ -323,16 +323,14 @@ export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({
             >
               <td
                 colSpan={2}
-                className="border-r-[1.5px] border-solid border-black px-2 py-1 text-right align-middle font-black tracking-wide"
+                className="border-r-[1.5px] border-solid border-black px-2 py-1 text-left align-middle font-black tracking-wide"
               >
-                {isTamil ? 'மொத்த அளவு' : 'TOTAL QTY'}
+                {isTamil ? 'மொத்தம்' : 'TOTAL'}
               </td>
               <td className="border-r-[1.5px] border-solid border-black px-1 py-1 text-center align-middle font-black tabular-nums">
                 {formatQty(totalQty)}
               </td>
-              <td className="border-r-[1.5px] border-solid border-black px-1.5 py-1 text-right align-middle font-black tracking-wide">
-                {isTamil ? 'மொத்தம்' : 'TOTAL'}
-              </td>
+              <td className="border-r-[1.5px] border-solid border-black px-1.5 py-1 text-right align-middle font-black tracking-wide" />
               <td className="border-r-[1.5px] border-solid border-black px-1.5 py-1 text-right align-middle font-black tabular-nums">
                 {a5GrandTotalParts.rupees}
               </td>
@@ -390,15 +388,12 @@ export const ThermalReceipt: React.FC<ThermalReceiptProps> = ({
             </tbody>
           </table>
 
-          {/* Total Qty & Grand Total */}
+          {/* Grand Total Row — matches reference: GRAND TOTAL | <QTY> | ₹AMOUNT */}
           <div className="mt-3 uppercase text-black">
-            <div className={`flex items-baseline justify-between gap-2 border-t-[3px] border-solid border-black py-1.5 font-black text-black ${metaSizeClass}`}>
-              <span>{copy.totalQty}</span>
-              <span className="font-black tabular-nums">{formatQty(totalQty)}</span>
-            </div>
-            <div className={`flex items-baseline justify-between gap-2 border-y-[3px] border-solid border-black py-2 font-black text-black ${grandTotalSizeClass}`}>
-              <span>{copy.grandTotal}</span>
-              <span className="font-black tabular-nums">{formatINR(resolvedGrandTotal)}</span>
+            <div className={`grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-baseline gap-2 border-y-[3px] border-solid border-black py-2 font-black text-black ${grandTotalSizeClass}`}>
+              <span className="text-left whitespace-nowrap">{copy.grandTotal}</span>
+              <span className="text-center font-black tabular-nums px-2">{formatQty(totalQty)}</span>
+              <span className="text-right font-black tabular-nums whitespace-nowrap">{formatINR(resolvedGrandTotal)}</span>
             </div>
           </div>
         </>

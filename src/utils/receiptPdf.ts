@@ -387,24 +387,16 @@ export async function generateReceiptPdfFile(
 
       if (!measureOnly) {
         ctx.textBaseline = 'middle';
-        ctx.font = `900 18px ${FONT_TEXT}`;
-        ctx.textAlign = 'right';
-        drawDarkText(
-          (lang === 'ta' ? 'மொத்த அளவு' : 'TOTAL QTY').toUpperCase(),
-          colX[2] - 12,
-          totalMidY,
-          1.1
-        );
+        ctx.font = `900 22px ${FONT_TEXT}`;
+        ctx.textAlign = 'left';
+        drawDarkText(lang === 'ta' ? 'மொத்தம்' : 'TOTAL', marginX + 14, totalMidY, 1.3);
 
         ctx.font = `900 22px ${FONT_MONO}`;
         ctx.textAlign = 'center';
         drawDarkText(formatQty(a5TotalQty), colCenter(2), totalMidY, 1.3);
 
-        ctx.font = `900 20px ${FONT_TEXT}`;
-        ctx.textAlign = 'right';
-        drawDarkText(lang === 'ta' ? 'மொத்தம்' : 'TOTAL', colX[4] - 10, totalMidY, 1.2);
-
         ctx.font = `900 24px ${FONT_MONO}`;
+        ctx.textAlign = 'right';
         drawDarkText(grandParts.rupees, colX[5] - 10, totalMidY, 1.5);
         if (grandParts.paise) {
           ctx.textAlign = 'center';
@@ -510,27 +502,6 @@ export async function generateReceiptPdfFile(
 
     if (!measureOnly) {
       ctx.strokeStyle = '#000000';
-      ctx.lineWidth = 4;
-      ctx.beginPath();
-      ctx.moveTo(marginX, y);
-      ctx.lineTo(rightX, y);
-      ctx.stroke();
-    }
-    y += 14;
-
-    const totalQtySum = bill.items.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
-    if (!measureOnly) {
-      ctx.font = `900 24px ${FONT_TEXT}`;
-      ctx.textAlign = 'left';
-      drawDarkText(copy.totalQty.toUpperCase(), marginX, y, 1.4);
-      ctx.font = `900 25px ${FONT_MONO}`;
-      ctx.textAlign = 'right';
-      drawDarkText(formatQty(totalQtySum), rightX, y, 1.5);
-    }
-    y += 42;
-
-    if (!measureOnly) {
-      ctx.strokeStyle = '#000000';
       ctx.lineWidth = 5;
       ctx.beginPath();
       ctx.moveTo(marginX, y);
@@ -539,10 +510,17 @@ export async function generateReceiptPdfFile(
     }
     y += 16;
 
+    const totalQtySum = bill.items.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
     if (!measureOnly) {
       ctx.font = `900 32px ${FONT_TEXT}`;
       ctx.textAlign = 'left';
       drawDarkText(copy.grandTotal.toUpperCase(), marginX, y, 1.9);
+
+      // Total quantity aligned under QTY column on the same GRAND TOTAL line
+      ctx.font = `900 32px ${FONT_MONO}`;
+      ctx.textAlign = 'right';
+      drawDarkText(formatQty(totalQtySum), colQtyRight - 8, y, 1.9);
+
       ctx.font = `900 34px ${FONT_MONO}`;
       ctx.textAlign = 'right';
       drawDarkText(formatINR(bill.grandTotal), rightX, y, 2.0);
